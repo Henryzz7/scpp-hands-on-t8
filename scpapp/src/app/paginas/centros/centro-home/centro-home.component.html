@@ -1,0 +1,32 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="content-area main">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>{{ saudacao() }}, {{ nomeCentro() }}!</h2>
+      </div>
+      <h3 class="subtitulo">Bem-vindo(a) ao Sistema de Controle de Projetos da PROPEG!</h3>
+      <hr class="linha">
+    </header>
+
+       <div class="cards-container">
+        <div class="card">
+          <div class="textocard">
+            <h1 class="titulocard">
+              {{ quantidadeProjetos() }}
+            </h1>
+            <h4>Projetos para avaliação</h4>
+            <p>Projetos submetidos por coordenadores que aguardam sua análise.</p>
+          </div>
+            <button class="btn btn-azul no-border" routerLink="/painel/centro/projetos">Avaliar projetos</button>
+        </div>
+      </div>
+
+  </div>
+
+</div>

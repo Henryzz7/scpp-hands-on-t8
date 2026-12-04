@@ -1,0 +1,25 @@
+Perfis
+
+GESTORES:
+
+cpf - 12345678901
+senha - hilquias 
+
+cpf - 10110111010
+senha - nicolas
+
+COORDENADORES:
+
+cpf - 98765432109
+senha - clara
+
+cpf - 55566677788
+senha - vitor
+
+COLABORADORES: (ainda não foram implementados)
+
+cpf - 11122233344
+senha - luis
+
+email - elton.moura@gmail.com
+senha - elton

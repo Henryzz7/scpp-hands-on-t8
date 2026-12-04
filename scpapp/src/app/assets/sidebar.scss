@@ -1,0 +1,47 @@
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+    overflow: hidden;
+    padding: 0 25px;
+}
+
+.logo img {
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+.linhaS {
+    width: 70%;
+    border: 0;
+    border-top: 1px solid #d7def1;
+    margin: 28px 0 5px 0;
+    align-items: center;
+}
+
+.alunosicon {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    flex-grow: 0.92;
+    margin-top: 45px;
+}
+
+.footer {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.perfil {
+    margin-top: 20px;
+}
+
+.side {
+  flex-shrink: 0;
+}

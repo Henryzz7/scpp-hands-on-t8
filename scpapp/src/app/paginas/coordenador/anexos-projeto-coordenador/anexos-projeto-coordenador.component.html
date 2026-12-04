@@ -1,0 +1,87 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="cabecalho">
+      <div>
+        <h2>Gerenciar Anexos</h2>
+        <p class="subtitulo">Projeto: {{ projetoTitulo || '-' }}</p>
+      </div>
+
+      <button class="btn-voltar" type="button" routerLink="/painel/coordenador/home">Voltar para o Dashboard</button>
+    </header>
+
+    <hr class="linha" />
+
+    <div class="layout">
+      <section class="card">
+        <h3>Anexos do Projeto</h3>
+
+        @if (anexosPrincipais.length > 0) {
+          <div class="anexo-principal">
+            <div class="cabecalho-principal">
+              <strong>{{ anexosPrincipais[0].nome }}</strong>
+              <span class="descricao">Este documento foi gerado pelo sistema durante a última submissão.</span>
+            </div>
+            <div class="linha-meta">
+              <span class="material-icons-outlined">schedule</span>
+              <span>Emitido em: {{ anexosPrincipais[0].emitidoEm || '-' }}</span>
+            </div>
+            <button class="btn-azul" type="button" (click)="visualizarRelatorioSubmissao()">
+              Visualizar Relatório
+            </button>
+          </div>
+        } @else {
+          <p class="vazio">Nenhum anexo principal disponível.</p>
+        }
+
+        <div class="anexos-outros">
+          <h4>Documentos adicionais</h4>
+          <span class="categoria">Outros</span>
+
+          @for (anexo of anexosOutros; track anexo.nome) {
+            <div class="linha-outro">
+              <span>{{ anexo.nome }}</span>
+              <button class="btn-outline" type="button" (click)="visualizarAnexo(anexo)">Visualizar</button>
+            </div>
+          } @empty {
+            <p class="vazio">Nenhum documento adicional enviado.</p>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Adicionar Novo Anexo</h3>
+
+        <p class="texto-ajuda">
+          Use este formulário para enviar documentos como cronogramas, aprovações de comitê de ética, etc.
+        </p>
+
+        <form class="form" (submit)="enviarAnexo($event)">
+          <label>
+            Tipo de Anexo*
+            <input type="text" placeholder="Digite o tipo do anexo" />
+          </label>
+
+          <label>
+            Selecione o arquivo*
+            <input type="file" (change)="onFileSelected($event)" />
+          </label>
+
+          <label>
+            Descrição (opcional)
+            <input type="text" placeholder="Digite uma descrição" />
+          </label>
+
+          <div class="acoes">
+            <button class="btn-azul" type="submit">Enviar anexo</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,21 @@
+{
+  "info": {
+    "_postman_id": "ec30e1f9-e930-4207-b494-43460e7d23bf",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "e35cb1c4-d0c3-46d7-a614-e685bc710ae8",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

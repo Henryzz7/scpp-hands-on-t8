@@ -1,0 +1,74 @@
+@use 'mixins' as *;
+@use 'variaveis' as *;
+
+.grid-topo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+
+  @include responder(tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bloco {
+  background: $cor-branco;
+  border: 1px solid #c8d2ed;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(27, 45, 96, 0.07);
+  overflow: hidden;
+}
+
+.bloco-cabecalho {
+  padding: 12px 16px;
+  background: #dbe5ff;
+  color: #1b2d60;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.bloco-corpo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.linha-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.rotulo {
+  font-weight: 800;
+  color: #233455;
+}
+
+.valor {
+  color: #233455;
+}
+
+.valor-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-copiar {
+  border: 1px solid #7f91c2;
+  background: #f1f5ff;
+  color: #2b4fb3;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copiar:hover {
+  background: #e6edff;
+  border-color: #2b4fb3;
+}

@@ -1,0 +1,207 @@
+/* --- ESTRUTURA GRID (Mantida do seu original) --- */
+.parent {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  height: 100vh;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden; /* Evita rolagens indesejadas na tela cheia */
+}
+
+.div1 { grid-area: 1 / 1 / 6 / 2; }
+.div2 { grid-area: 1 / 2 / 6 / 6; }
+
+
+/* --- ESTILO SIDEBAR (.div1) --- */
+.sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empurra o topo para cima e o fundo para baixo */
+  padding: 30px 20px;
+}
+
+/* Agrupa logo e menu para ficarem no topo */
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.logo-area {
+  margin-bottom: 10px;
+}
+
+.logo-text {
+  color: #0d1e6e; /* Azul Escuro SCP */
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.logo-subtext {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #0d1e6e;
+  margin-top: -5px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espaçamento entre itens do menu */
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: #000000;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 0;
+  transition: color 0.2s;
+}
+
+.menu-item .material-icons-outlined {
+  font-size: 24px;
+  color: #000000;
+}
+
+.menu-item:hover, .menu-item.active {
+  color: #292424;
+}
+
+/* Ícones ativos ou hover ficam mais escuros */
+.menu-item:hover .material-icons-outlined,
+.menu-item.active .material-icons-outlined {
+  color: #000000; /* Cor mais escura para ícones ativos/hover */
+}
+
+/* Parte inferior da sidebar */
+.sidebar-bottom {
+  display:flex;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+  color: #757575;
+}
+
+.icon-btn {
+  font-size: 1.6em; /* Tamanho dos ícones */
+}
+
+
+
+/* --- ESTILO CONTEÚDO (.div2) --- */
+.content-area {
+  padding: 40px 60px; /* Mais espaçamento interno */
+}
+
+.top-header {
+  margin-bottom: 40px;
+}
+
+.top-header h2 {
+  color: #1a237e; /* Azul Royal vibrante */
+  font-size: 3.2rem;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #000000;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: #848B9D;
+  margin-top: 25px;
+}
+
+/* --- CARDS --- */
+.cards-container {
+  display: flex;
+  gap: 30px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 2em;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); /* Sombra bem suave */
+  flex: 1;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: #000;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.card-body {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  color: #424242
+}
+
+.card-body p {
+  margin: 5px 0;
+}
+
+.card-body strong {
+  font-weight: 700;
+  color: #000;
+}
+
+.mt-2 { margin-top: 15px; } /* Margem superior de 15px */
+
+/* --- BOTÕES --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  align-self: center; /* Alinha o botão no centro */
+  transition: filter 0.2s;
+}
+
+.btn:hover { filter: brightness(0.9); } /* Efeito hover */
+
+.btn-blue {
+  background-color: #0d1e6e; /* Azul escuro do botão */
+}
+
+.btn-green {
+  background-color: #00a651; /* Verde do botão */
+}
+
+
+/*--- Ícones nos botões --- */
+.btn .material-icons-outlined {
+  font-size: 18px;
+}
+/* --- LINKS --- */
+a{
+  text-decoration: none;
+}

@@ -1,0 +1,145 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Avaliar Projeto do Centro</h2>
+      </div>
+      <h3 class="subtitulo">Para o projeto: {{ projetoTitulo() }}</h3>
+      <hr class="linha" />
+    </header>
+
+    @if (erro) {
+      <div class="alert-erro" role="alert">
+        {{ erro }}
+      </div>
+    }
+
+    <section class="painel-intro">
+      <article class="intro-card">
+        <span class="intro-etiqueta">Etapa do centro</span>
+        <h3 class="intro-titulo">Defina o tipo de aprovação do centro</h3>
+        <p class="intro-texto">
+          Escolha o método, confira o documento em PDF e finalize a decisão do centro em um único lugar.
+        </p>
+
+        <div class="intro-tags">
+          <span class="intro-tag">Método obrigatório</span>
+          <span class="intro-tag">PDF obrigatório</span>
+          <span class="intro-tag">Reprovação com motivo</span>
+        </div>
+      </article>
+
+      <aside class="resumo-card">
+        <span class="resumo-rotulo">Resumo da avaliação</span>
+        <h4 class="resumo-titulo">{{ projetoTitulo() }}</h4>
+
+        <div class="resumo-linha">
+          <span class="resumo-label">Método</span>
+          <span class="resumo-valor">{{ metodoSelecionadoLabel }}</span>
+        </div>
+
+        <div class="resumo-linha">
+          <span class="resumo-label">Documento</span>
+          <span class="resumo-valor">{{ statusDocumentoLabel }}</span>
+        </div>
+
+        <p class="resumo-ajuda">{{ mensagemOrientacao }}</p>
+      </aside>
+    </section>
+
+    <form class="card avaliacao-card" (submit)="aprovar($event)">
+      <div class="avaliacao-topo">
+        <div>
+          <span class="avaliacao-kicker">Decisão do centro</span>
+          <h3>Escolha o método e envie o documento</h3>
+        </div>
+        <span class="status-pill" [class.status-pill-pronto]="podeAprovar">
+          {{ podeAprovar ? "Pronto para enviar" : "Aguardando pendências" }}
+        </span>
+      </div>
+
+      <div class="avaliacao-grid">
+        <section class="bloco-avaliacao">
+          <span class="bloco-etapa">1. Método</span>
+          <label for="metodoAprovacao" class="bloco-label">Escolha como a aprovação foi formalizada</label>
+          <select
+            id="metodoAprovacao"
+            class="input-full select-avaliacao"
+            name="metodoAprovacao"
+            [(ngModel)]="metodoAprovacao"
+            [disabled]="isSalvando || !!erro">
+            <option value="">Selecione</option>
+            <option value="AD_REFERENDUM">Ad referendum</option>
+            <option value="CONSELHO">Conselho</option>
+          </select>
+        </section>
+
+        <section class="bloco-avaliacao">
+          <span class="bloco-etapa">2. Documento</span>
+          <label for="arquivoAprovacao" class="bloco-label">Anexe o PDF que comprova a decisão do centro</label>
+
+          <label class="upload-box" [class.upload-box-disabled]="isSalvando || !!erro" for="arquivoAprovacao">
+            <input
+              id="arquivoAprovacao"
+              type="file"
+              (change)="selecionarArquivo($event)"
+              accept="application/pdf,.pdf"
+              [disabled]="isSalvando || !!erro" />
+
+            <span class="upload-botao">Selecionar PDF</span>
+            <span class="upload-texto">
+              Envie somente PDF. Se já houver um documento salvo, você pode manter o atual.
+            </span>
+          </label>
+
+          <div class="arquivo-info">
+            <span class="arquivo-info-label">Documento atual</span>
+            <span class="arquivo-selecionado" [attr.title]="descricaoDocumento">
+              {{ descricaoDocumento }}
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <div class="orientacao-box">
+        <span class="orientacao-titulo">Regra de envio</span>
+        <p>{{ mensagemOrientacao }}</p>
+      </div>
+
+      <div class="botoes-space-between">
+        <button class="btn btn-cinza no-border color-branco" type="button" (click)="cancelar()">
+          Cancelar
+        </button>
+
+        <div class="botoes-acao">
+          <button
+            class="btn btn-vermelho no-border color-branco"
+            type="button"
+            [disabled]="isSalvando || !!erro"
+            (click)="reprovar()">
+            Reprovar
+          </button>
+
+          <button
+            class="btn btn-azul no-border color-branco"
+            type="submit"
+            [disabled]="isSalvando || !!erro || !podeAprovar">
+            {{
+              isSalvando
+                ? "Processando..."
+                : metodoAprovacao === "AD_REFERENDUM"
+                  ? "Registrar ad referendum"
+                  : "Aprovar e encaminhar ao gestor"
+            }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,300 @@
+<div class="parent" data-testid="detalhes-projeto-programa">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="cabecalho">
+      <div class="titulo">
+        <h2>Detalhes: {{ projeto().titulo }}</h2>
+        <span class="badge-status" [ngClass]="statusClass(projeto().status)">{{ projeto().status }}</span>
+      </div>
+
+      <div class="acoes-topo" style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button class="btn btn-cinza" type="button" routerLink="/painel/programa-pos/projetos">
+          Voltar para o painel
+        </button>
+        <button class="btn btn-azul" type="button" (click)="abrirTelaAvaliacao()">
+          Avaliar projeto
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="col-principal">
+        @if (temValor(projeto().pendenciaPrograma)) {
+          <article class="card" style="border-left: 6px solid #f0ad4e;">
+            <h3>Situação da etapa do programa</h3>
+            <div class="info">
+              <div class="linha-info">
+                <span class="rotulo">Resumo:</span>
+                <span class="valor">{{ projeto().statusProgramaResumo }}</span>
+              </div>
+
+              <p class="valor" style="margin-top: 12px;">
+                {{ projeto().pendenciaPrograma }}
+              </p>
+            </div>
+          </article>
+        }
+
+        <article class="card">
+          <h3>Detalhes do Projeto</h3>
+
+          @if (temValor(projeto().resumo)) {
+            <div class="secao">
+              <span class="rotulo">Resumo</span>
+              <p class="valor">{{ projeto().resumo }}</p>
+            </div>
+          }
+          @if (temValor(projeto().palavrasChave)) {
+            <div class="secao">
+              <span class="rotulo">Palavras-chave</span>
+              <p class="valor">{{ projeto().palavrasChave }}</p>
+            </div>
+          }
+          @if (temValor(projeto().introducao)) {
+            <div class="secao">
+              <span class="rotulo">Introdução</span>
+              <p class="valor">{{ projeto().introducao }}</p>
+            </div>
+          }
+          @if (temValor(projeto().objetivos)) {
+            <div class="secao">
+              <span class="rotulo">Objetivos</span>
+              <p class="valor">{{ projeto().objetivos }}</p>
+            </div>
+          }
+          @if (temValor(projeto().metodologia)) {
+            <div class="secao">
+              <span class="rotulo">Metodologia</span>
+              <p class="valor">{{ projeto().metodologia }}</p>
+            </div>
+          }
+          @if (temValor(projeto().resultados)) {
+            <div class="secao">
+              <span class="rotulo">Resultados e/ou Impactos Esperados</span>
+              <p class="valor">{{ projeto().resultados }}</p>
+            </div>
+          }
+          @if (temValor(projeto().parcerias)) {
+            <div class="secao">
+              <span class="rotulo">Parcerias</span>
+              <p class="valor">{{ projeto().parcerias }}</p>
+            </div>
+          }
+          @if (temValor(projeto().referencias)) {
+            <div class="secao">
+              <span class="rotulo">Referências</span>
+              <p class="valor">{{ projeto().referencias }}</p>
+            </div>
+          }
+        </article>
+
+        <article class="card">
+          <h3>Equipe do Projeto</h3>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Nome Completo</th>
+                  <th>Papel</th>
+                  <th>CPF</th>
+                  <th>Curso</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (membro of projeto().equipe; track membro.cpf) {
+                  <tr>
+                    <td>{{ membro.nome }}</td>
+                    <td>
+                      <span class="pill">{{ membro.papel }}</span>
+                    </td>
+                    <td>{{ membro.cpf }}</td>
+                    <td>{{ membro.curso }}</td>
+                  </tr>
+                } @empty {
+                  <tr class="linha-vazia">
+                    <td colspan="4">Nenhum membro informado.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Vínculo com ODS</h3>
+          <div class="ods-lista">
+            @for (ods of projeto().ods; track ods.codigo) {
+              <div class="ods-item" [style.--ods-color]="ods.cor">
+                <div class="ods-codigo">{{ ods.codigo }}</div>
+                <div class="ods-nome">{{ ods.nome }}</div>
+              </div>
+            } @empty {
+              <p class="texto-vazio">Nenhum ODS vinculado.</p>
+            }
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Anexos</h3>
+          <div class="anexos">
+            @for (anexo of projeto().anexos; track anexo.nome) {
+              <div class="anexo-item">
+                <div class="anexo-textos">
+                  <strong>{{ anexo.nome }}</strong>
+                  @if (anexo.descricao) {
+                    <span class="anexo-desc">{{ anexo.descricao }}</span>
+                  }
+                </div>
+                <button class="btn btn-outline" type="button" (click)="abrirAnexo(anexo)">
+                  {{ anexo.acao === 'relatorio' ? 'Ver relatório' : 'Ver arquivo' }}
+                </button>
+              </div>
+            } @empty {
+              <p class="texto-vazio">Nenhum anexo disponível.</p>
+            }
+          </div>
+        </article>
+      </section>
+
+      <aside class="col-lateral">
+        <article class="card">
+          <h3>Informações Gerais</h3>
+          <div class="info">
+            @if (temValor(projeto().coordenadorNome)) {
+              <div class="linha-info">
+                <span class="rotulo">Coordenador:</span>
+                <span class="valor">{{ projeto().coordenadorNome }}</span>
+              </div>
+            }
+            @if (temValor(projeto().coordenadorEmail)) {
+              <div class="linha-info">
+                <span class="rotulo">E-mail:</span>
+                <span class="valor">{{ projeto().coordenadorEmail }}</span>
+              </div>
+            }
+            @if (temValor(projeto().vigencia)) {
+              <div class="linha-info">
+                <span class="rotulo">Vigência:</span>
+                <span class="valor">{{ projeto().vigencia }}</span>
+              </div>
+            }
+            @if (temValor(projeto().tipoProjeto)) {
+              <div class="linha-info">
+                <span class="rotulo">Tipo do Projeto:</span>
+                <span class="valor">{{ projeto().tipoProjeto }}</span>
+              </div>
+            }
+            @if (temValor(projeto().financiamento)) {
+              <div class="linha-info">
+                <span class="rotulo">Financiamento:</span>
+                <span class="valor">{{ projeto().financiamento }}</span>
+              </div>
+            }
+            @if (temValor(projeto().ultimaSubmissao)) {
+              <div class="linha-info">
+                <span class="rotulo">Última Submissão:</span>
+                <span class="valor">{{ projeto().ultimaSubmissao }}</span>
+              </div>
+            }
+
+            <button class="btn btn-outline full" type="button" (click)="abrirRelatorioSubmissao()">
+              Ver relatório de Submissão
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="info">
+            @if (temValor(projeto().etapaAtualFluxo)) {
+              <div class="linha-info">
+                <span class="rotulo">Etapa atual:</span>
+                <span class="valor">{{ projeto().etapaAtualFluxo }}</span>
+              </div>
+            }
+
+            @if (temValor(projeto().statusProgramaResumo)) {
+              <div class="linha-info">
+                <span class="rotulo">Situação no programa:</span>
+                <span class="valor">{{ projeto().statusProgramaResumo }}</span>
+              </div>
+            }
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Vínculo Institucional</h3>
+          <div class="info">
+            @if (temValor(projeto().centroLotacao)) {
+              <div class="linha-info">
+                <span class="rotulo">Centro de Lotação:</span>
+                <span class="valor">{{ projeto().centroLotacao }}</span>
+              </div>
+            }
+            @if (temValor(projeto().cursoVinculo)) {
+              <div class="linha-info">
+                <span class="rotulo">Curso:</span>
+                <span class="valor">{{ projeto().cursoVinculo }}</span>
+              </div>
+            }
+            @if (temValor(projeto().programaPos)) {
+              <div class="linha-info">
+                <span class="rotulo">Programa de Pós-Graduação:</span>
+                <span class="valor">{{ projeto().programaPos }}</span>
+              </div>
+            }
+            @if (temValor(projeto().gruposPesquisa)) {
+              <div class="linha-info">
+                <span class="rotulo">Grupos de Pesquisa:</span>
+                <span class="valor">{{ projeto().gruposPesquisa }}</span>
+              </div>
+            }
+          </div>
+        </article>
+
+        @if (projeto().temFinanciamento) {
+          <article class="card">
+            <h3>Financiamento</h3>
+            <div class="info">
+              @if (temValor(projeto().agenciaFinanciadora)) {
+                <div class="linha-info">
+                  <span class="rotulo">Agência Financiadora:</span>
+                  <span class="valor">{{ projeto().agenciaFinanciadora }}</span>
+                </div>
+              }
+              @if (temValor(projeto().valorFomento)) {
+                <div class="linha-info">
+                  <span class="rotulo">Valor do Fomento:</span>
+                  <span class="valor">{{ projeto().valorFomento }}</span>
+                </div>
+              }
+              @if (temValor(projeto().envolveEtica)) {
+                <div class="linha-info">
+                  <span class="rotulo">Envolve Aspectos Éticos:</span>
+                  <span class="valor">{{ projeto().envolveEtica }}</span>
+                </div>
+              }
+
+              @if (
+                !temValor(projeto().agenciaFinanciadora) &&
+                !temValor(projeto().valorFomento) &&
+                !temValor(projeto().envolveEtica)
+              ) {
+                <p class="texto-vazio">Nenhuma informação de financiamento disponível.</p>
+              }
+            </div>
+          </article>
+        }
+
+        <article class="card">
+          <h3>Relatórios de Atividades Enviados</h3>
+          <p class="texto-vazio">Nenhum relatório de atividades foi enviado para este projeto ainda.</p>
+        </article>
+      </aside>
+    </div>
+  </main>
+</div>

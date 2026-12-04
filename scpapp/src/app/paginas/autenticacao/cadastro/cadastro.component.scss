@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+h2 {
+  color: #002ea4;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cadastro-box {
+width: 50%; 
+  margin: 6em auto auto auto;
+  border-radius: 12px;
+  border: 1px solid #ededed;
+  padding: 2em;
+  background-color: white;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+label {
+  margin-bottom: 5px;
+  display: block;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  height: 45px;
+  border-radius: 8px;
+  border: 1px solid #dcdcdc;
+  background-color: #e9edf2;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #002ea4;
+  background-color: #fff;
+}
+
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 12px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+input[type="date"]:not(:valid) {
+  color: #9aa0a6;
+}
+
+
+.row-dupla {
+  display: flex;
+  gap: 20px;
+}
+
+.row-dupla .campo {
+  width: 50%;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+p {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* .brasileiro-container {
+    display: none;
+}
+.estrangeiro-container {
+    display: none;
+} */
+
+@media (max-width: 800px) {
+  .cadastro-box {
+    width: 90%;
+    border-radius: 12px;
+    border: 1px solid #ededed;
+    padding: 2em;
+    box-shadow: 2px 2px 12px #aaa;
+    background-color: white;
+  }
+}
+
+
+@media (min-width: 1401px) {
+  .cadastro-box {
+    width: 50%;
+  }
+}
+
+@media (max-width: 1400px) and (min-width: 1025px) {
+  .cadastro-box {
+    width: 60%;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .cadastro-box {
+    width: 80%;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  .cadastro-box {
+    width: 90%;
+    margin-top: 3em;
+  }
+}
+
+@media (max-width: 480px) {
+  .cadastro-box {
+    margin: 2em auto auto auto;
+    width: 95%;
+    padding: 1.5em;
+    margin-top: 6em;
+  }
+}
+
+.erro {
+  color: #d32f2f;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  font-weight: 500;
+  display: block;
+}
+
+input.ng-invalid.ng-touched, 
+select.ng-invalid.ng-touched {
+  border: 1px solid #d32f2f;
+}

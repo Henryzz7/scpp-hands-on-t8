@@ -1,0 +1,75 @@
+<app-header></app-header>
+
+
+    <article class="parent" id="login-box">
+        <form class="f-box" [formGroup]="loginForm" (ngSubmit)="login()">
+            <div class="logoscpp">
+          <img src="/SCPP - AZUL[COMNOME].png" alt="Logo SCP" height="70px">
+        </div>
+
+        <div id="inputs-box">
+            <label for="login">Login</label>
+            <input
+            type="text"
+            id="login"
+            formControlName="login"
+            placeholder="Digite seu E-mail"
+            required
+            >
+
+            <div>
+                <label for="senha">Senha:</label>
+                <div class="senha-box">
+                    <input
+                    [type]="mostrarSenha ? 'text' : 'password'"
+                    id="senha"
+                    formControlName="senha"
+                    placeholder="*********"
+                    required
+                    >
+                    <button
+
+                    type="button"
+                    (click)="alternarVisualizacaoSenha()">
+                        <i [class] = "mostrarSenha ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (mensagemErro) {
+          <div class="alert-erro" role="alert">
+            {{ mensagemErro }}
+          </div>
+        }
+
+        <div class="opcoes-box">
+              <div>
+                <input type="checkbox" id="lembrar" name="lembrar">
+                <label for="lembrar" class="small-text">Lembre de mim</label>
+              </div>
+                <a href="/recuperacao" class="small-text">Esqueceu a senha?</a>
+
+        </div>
+
+        <br>
+
+        <div id="submit-box">
+            <button type="submit" [disabled]="loginForm.invalid || isLoading">
+              {{ isLoading ? 'Entrando...' : 'Entrar' }}
+            </button>
+        </div>
+
+        <div>
+            <p class="text-centered small-text">Não possui uma conta? <a href="/cadastro" class="registra-se">Registre-se</a></p>
+        </div>
+    </form>
+
+    <footer>
+        <p>Plataforma PROPREG</p>
+        <hr>
+        <p>Contate-nos</p>
+        <hr>
+        <p>Sobre nós</p>
+    </footer>
+</article>

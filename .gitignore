@@ -1,0 +1,5 @@
+*.ini
+.vscode
+node_modules
+angular
+.env

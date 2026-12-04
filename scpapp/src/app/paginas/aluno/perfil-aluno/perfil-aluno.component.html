@@ -1,0 +1,92 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"> </app-sidebar>
+  }
+
+  <div class="content-area main">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Meu Perfil</h2>
+        <div class="btn-container">
+          <button class="btn-logout" (click)="logout()">
+            <span class="material-icons-outlined">logout</span>
+            Sair
+          </button>
+
+          <button
+            class="btn-editar-perfil"
+            type="button"
+            routerLink="/painel/colaborador/editar-perfil"
+          >
+            <span class="material-icons-outlined">edit</span>
+            Editar Perfil
+          </button>
+        </div>
+      </div>
+    </header>
+    <hr class="linha" />
+
+    <div class="container3tabelas">
+      <div class="container-tabela">
+        <div class="table-responsive">
+          <table class="table">
+            <thead class="table-light">
+              <tr>
+                <th><p>Informações Pessoais</p></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Nome Completo: {{ usuarioInfo?.nome }}</td>
+              </tr>
+              <tr>
+                <td>CPF: {{ usuarioInfo?.brasileiro?.cpf }}</td>
+              </tr>
+              <tr>
+                <td class="linha-id-publico">
+                  ID Público: {{ getIdPublico() || "-" }}
+                  @if (getIdPublico()) {
+                    <button
+                      type="button"
+                      class="btn-copiar"
+                      (click)="copiarIdPublico()"
+                    >
+                      {{ copiado ? "Copiado!" : "Copiar" }}
+                    </button>
+                  }
+                </td>
+              </tr>
+              <tr>
+                <td>Email: {{ usuarioInfo?.email }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead class="table-light">
+              <tr>
+                <th><p>Informações Institucionais</p></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Perfil: {{ usuarioInfo?.tipo }}</td>
+              </tr>
+              <tr>
+                <td>Curso: {{ usuarioInfo?.matricula?.nomeCurso }}</td>
+              </tr>
+            </tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

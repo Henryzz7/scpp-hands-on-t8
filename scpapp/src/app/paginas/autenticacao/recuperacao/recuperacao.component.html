@@ -1,0 +1,44 @@
+<app-header></app-header>
+
+<article class="parent" id="login-box">
+    <form class="box" (ngSubmit)="enviarEmail()">
+      @if (!isEnviado()){
+         <button (click)="voltarparaLogin()"><i class="bi bi-arrow-left"></i></button>
+         <h2 class="text-centered">Esqueceu sua senha?</h2>
+
+         <div id="inputs-box">
+
+             <div>
+                 <label for="usuario">Digite seu e-mail</label>
+                 <div class="senha-box">
+                     <input
+                     type="email"
+                     id="usuario"
+                     name="usuario"
+                     [ngModel]="email()"
+                     (ngModelChange)="email.set($event)"
+                     placeholder="seuemail@gmail.com"
+                     required>
+                 </div>
+             </div>
+
+         </div>
+
+         <div id="submit-box">
+             <button type="submit">Enviar</button>
+         </div>
+        }@else{
+          <button (click)="voltarparaLogin()"><i class="bi bi-arrow-left"></i></button>
+          <article class="textosubmissao">
+
+            <h2 class="text-centered">Verifique seu e-mail</h2>
+
+
+            <p  class="textoconf">Enviamos um link de recuperação de senha para {{email()}}. Por favor, verifique sua caixa de entrada.</p>
+            <div id="submit-box" >
+              <button type="submit" (click)="voltarparaLogin()">Voltar para o login</button>
+            </div>
+          </article>
+        }
+     </form>
+</article>

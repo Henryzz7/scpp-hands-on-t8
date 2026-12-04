@@ -1,0 +1,368 @@
+<app-header></app-header>
+<article id="login-box">
+  <form
+    class="cadastro-box"
+    [formGroup]="cadastroForm"
+    (ngSubmit)="cadastrar()"
+  >
+    <h2>Criar Conta</h2>
+
+    <div class="row-dupla">
+      <div class="campo">
+        <label for="nome">Primeiro nome</label>
+        <input
+          type="text"
+          id="nome"
+          formControlName="primeiroNome"
+          placeholder="Insira seu nome"
+        />
+        @if (
+          cadastroForm.get("primeiroNome")?.invalid &&
+          cadastroForm.get("primeiroNome")?.touched
+        ) {
+          <small class="erro"
+            >O nome é obrigatório e deve conter apenas letras.</small
+          >
+        }
+      </div>
+      <div class="campo">
+        <label for="sobrenome">Sobrenome</label>
+        <input
+          type="text"
+          id="sobrenome"
+          formControlName="sobrenome"
+          placeholder="Insira seu sobrenome"
+        />
+        @if (
+          cadastroForm.get("sobrenome")?.invalid &&
+          cadastroForm.get("sobrenome")?.touched
+        ) {
+          <small class="erro"
+            >O sobrenome é obrigatório e deve conter apenas letras.</small
+          >
+        }
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="exemplo@email.com"
+      />
+      @if (
+        cadastroForm.get("email")?.invalid && cadastroForm.get("email")?.touched
+      ) {
+        <small class="erro">Insira um e-mail válido.</small>
+      }
+    </div>
+
+    <div class="row-dupla">
+      <div class="campo">
+        <label for="password">Senha</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="senha"
+          placeholder="*******"
+        />
+        @if (
+          cadastroForm.get("senha")?.invalid &&
+          cadastroForm.get("senha")?.touched
+        ) {
+          <small class="erro">A senha deve ter pelo menos 6 caracteres.</small>
+        }
+      </div>
+      <div class="campo">
+        <label for="confirmarSenha">Confirme sua senha</label>
+        <input
+          type="password"
+          id="confirmarSenha"
+          formControlName="confirmarSenha"
+          placeholder="*******"
+        />
+        @if (
+          cadastroForm.hasError("mustMatch") &&
+          cadastroForm.get("confirmarSenha")?.touched
+        ) {
+          <small class="erro">As senhas não coincidem.</small>
+        }
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="data-nascimento">Data de Nascimento</label>
+      <input
+        type="date"
+        id="data-nascimento"
+        formControlName="dataNascimento"
+      />
+      @if (cadastroForm.get("dataNascimento")?.touched) {
+        @if (cadastroForm.get("dataNascimento")?.hasError("required")) {
+          <small class="erro">A data de nascimento é obrigatória.</small>
+        }
+        @if (cadastroForm.get("dataNascimento")?.hasError("menorDeIdade")) {
+          <small class="erro"
+            >Você deve ter pelo menos 16 anos para se cadastrar.</small
+          >
+        }
+      }
+    </div>
+
+    <div class="campo">
+      <label>Você possui vínculo institucional com a UFAC?</label>
+      <select formControlName="relacaoUfac">
+        <option value="" disabled hidden>Selecione...</option>
+        <option value="INTERNO">Sim (Sou servidor ou aluno da UFAC)</option>
+        <option value="EXTERNO">Não (Público externo)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Possui algum tipo de deficiência?</label>
+      <select formControlName="comDeficiencia">
+        <option value="" selected hidden>Selecione...</option>
+        <option value="PESSOA_SEM_DEFICIENCIA">
+          Não (Pessoa sem Deficiência)
+        </option>
+        <option value="PESSOA_COM_DEFICIENCIA">
+          Sim (Pessoa com Deficiência)
+        </option>
+      </select>
+    </div>
+
+    @if (comDeficiencia == "PESSOA_COM_DEFICIENCIA") {
+      <div class="campo">
+        <label>Descreva sua deficiência.</label>
+        <input
+          type="text"
+          id="tipoDeficiencia"
+          formControlName="tipoDeficiencia"
+        />
+      </div>
+    }
+
+    @if (relacao === "INTERNO") {
+      <div class="campo">
+        <label>CPF</label>
+        <input
+          type="text"
+          formControlName="cpf"
+          placeholder="000.000.000-00"
+          (input)="aplicarMascaraCpf($event)"
+          maxlength="14"
+        />
+        @if (
+          cadastroForm.get("cpf")?.hasError("cpfInvalido") &&
+          cadastroForm.get("cpf")?.touched
+        ) {
+          <small class="erro"
+            >CPF inválido. Verifique os números digitados.</small
+          >
+        }
+      </div>
+
+      <div class="campo">
+        <label>Tipo de Vínculo</label>
+        <select formControlName="tipoVinculo">
+          <option value="" disabled hidden>Selecione...</option>
+          <option value="DOCENTE">Docente</option>
+          <option value="TECNICO_ADMINISTRATIVO">Técnico Administrativo</option>
+          <option value="DISCENTE">Discente</option>
+        </select>
+      </div>
+
+      @if (vinculo === "DOCENTE" || vinculo === "TECNICO_ADMINISTRATIVO") {
+        <div class="campo">
+          <label>Nível de Titulação Máxima</label>
+          <select formControlName="nivelTitulacao">
+            <option value="" disabled hidden>Selecione...</option>
+            <option value="GRADUACAO">Graduação</option>
+            <option value="ESPECIALIZACAO">Especialização</option>
+            <option value="MESTRADO">Mestrado</option>
+            <option value="DOUTORADO">Doutorado</option>
+            <option value="POS_DOUTORADO">Pós-Doutorado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Curso da Titulação</label>
+          <input
+            type="text"
+            formControlName="nomeCursoTitulacao"
+            placeholder="Ex: Ciência da Computação"
+          />
+        </div>
+        <div class="campo">
+          <label>Registre-se como:</label>
+          <select formControlName="papelUsuario">
+            <option value="" disabled hidden>Selecione...</option>
+            <option value="COORDENADOR">Coordenador de Projetos</option>
+            <option value="COLABORADOR">Colaborador</option>
+          </select>
+        </div>
+      }
+
+      @if (vinculo === "DISCENTE") {
+        <div class="campo">
+          <label>Nível Acadêmico</label>
+          <select formControlName="nivelAcademico">
+            <option value="" disabled hidden>Selecione...</option>
+            <option value="GRADUACAO">Graduação</option>
+            <option value="POS_GRADUACAO">Pós-Graduação</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Nome do Curso</label>
+          <select formControlName="nomeCurso">
+          <option value="">Selecione um curso</option>
+              @for (curso of cursosDisponiveis; track curso) {
+                <option [value]="curso">
+                  {{ curso }}
+                </option>
+              }
+            </select> 
+        </div>
+        <div class="campo">
+          <label>Área/Centro de lotação</label>
+          <select formControlName="faculdade" class="input-full">
+            <option selected value="">Selecione um centro de lotação</option>
+            @for (item of centros; track $index) {
+              <option [value]="item.nome">
+                {{ item.nome }}
+              </option>
+            }
+          </select>
+        </div>
+      }
+    }
+
+    @if (relacao === "EXTERNO") {
+      <div class="campo">
+        <label>Nacionalidade</label>
+        <select formControlName="nacionalidade">
+          <option value="" disabled hidden>Selecione...</option>
+          <option value="BRASILEIRO">Possuo CPF (Brasileiro)</option>
+          <option value="ESTRANGEIRO">Não possuo CPF (Estrangeiro)</option>
+        </select>
+      </div>
+
+      @if (nac === "BRASILEIRO") {
+        <div class="campo">
+          <label>CPF</label>
+          <input
+            type="text"
+            formControlName="cpf"
+            placeholder="000.000.000-00"
+            (input)="aplicarMascaraCpf($event)"
+            maxlength="14"
+          />
+          @if (
+            cadastroForm.get("cpf")?.hasError("cpfInvalido") &&
+            cadastroForm.get("cpf")?.touched
+          ) {
+            <small class="erro"
+              >CPF inválido. Verifique os números digitados.</small
+            >
+          }
+        </div>
+      }
+
+      @if (nac === "ESTRANGEIRO") {
+        <div class="campo">
+          <label>País Emissor</label>
+          <select formControlName="paisEmissor" class="input-full">
+            <option value="" disabled selected>Selecione um país...</option>
+            @for (pais of listaPaises; track pais.nome) {
+              <option [value]="pais.nome">{{ pais.nome }}</option>
+            }
+          </select>
+        </div>
+        <div class="row-dupla">
+          <div class="campo">
+            <label>Nº Passaporte</label>
+            <input type="text" formControlName="numeroPassaporte" />
+          </div>
+          <div class="campo">
+            <label>Validade</label>
+            <input type="date" formControlName="validadePassaporte" />
+            @if (
+              cadastroForm
+                .get("validadePassaporte")
+                ?.hasError("dataNaoFutura") &&
+              cadastroForm.get("validadePassaporte")?.touched
+            ) {
+              <small class="erro"
+                >O passaporte deve ter uma data futura de validade.</small
+              >
+            }
+          </div>
+        </div>
+      }
+
+      <div class="campo">
+        <label>Situação Acadêmica</label>
+        <select formControlName="situacaoAcademica">
+          <option value="" disabled hidden>Selecione...</option>
+          <option value="ESTUDANTE">Estudante</option>
+          <option value="FORMADO">Já sou formado</option>
+        </select>
+      </div>
+
+      @if (situacao === "ESTUDANTE") {
+        <div class="campo">
+          <label>Nível Acadêmico</label>
+          <select formControlName="nivelAcademico">
+            <option value="" disabled hidden>Selecione...</option>
+            <option value="GRADUACAO">Graduação</option>
+            <option value="POS_GRADUACAO">Pós-Graduação</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Curso</label>
+          <input
+            type="text"
+            formControlName="nomeCurso"
+            placeholder="Nome do curso"
+          />
+        </div>
+
+        <div class="campo">
+          <label>Faculdade</label>
+          <input
+            type="text"
+            formControlName="faculdade"
+            placeholder="Nome da instituição"
+          />
+        </div>
+      } @else if (situacao === "FORMADO") {
+        <div class="campo">
+          <label>Nível de Titulação</label>
+          <select formControlName="nivelTitulacao">
+            <option value="" disabled hidden>Selecione...</option>
+            <option value="GRADUACAO">Graduação</option>
+            <option value="ESPECIALIZACAO">Especialização</option>
+            <option value="MESTRADO">Mestrado</option>
+            <option value="DOUTORADO">Doutorado</option>
+            <option value="POS_DOUTORADO">Pós-Doutorado</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Nome do Curso</label
+          ><input type="text" formControlName="nomeCursoTitulacao" />
+        </div>
+      }
+    }
+
+    <div id="submit-box">
+      <button type="submit" [disabled]="cadastroForm.invalid">
+        Confirmar cadastro
+      </button>
+    </div>
+
+    <p>Já tem uma conta? <a href="/login">Faça login</a></p>
+  </form>
+</article>

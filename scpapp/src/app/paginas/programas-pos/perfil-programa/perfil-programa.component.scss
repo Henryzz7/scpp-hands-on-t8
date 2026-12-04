@@ -1,0 +1,28 @@
+@use "variaveis" as *;
+@use "mixins" as *;
+
+.table-responsive {
+  border-radius: 10px;
+  border: 1px solid #b0bad2;
+  overflow: hidden;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  height: auto;
+  width: 40%;
+
+  .table {
+    margin-bottom: 0;
+    border: none;
+    height: auto;
+
+    > :not(caption) > * > * { border: none; }
+
+    &.table-bordered {
+      border-color: #dcdcdc;
+      th, td { border-color: #dcdcdc; }
+    }
+    tbody tr:last-child td { border-bottom: none; }
+  }
+
+  @include responder(tablet) { width: 65%; }
+  @include responder(mobile) { width: 100%; }
+}

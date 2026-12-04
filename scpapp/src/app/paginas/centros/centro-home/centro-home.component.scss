@@ -1,0 +1,195 @@
+
+
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+.parent {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100vh;
+  overflow-x: hidden;
+
+  @include responder(mobile) {
+    flex-direction: column;
+    height: auto;
+  }
+}
+
+.side {
+  flex-shrink: 0;
+}
+
+app-menu-mobile {
+  display: block;
+  width: 100%;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.topo-cabecalho h2 {
+  color: $cor-logoscpp;    /* Azul da identidade visual do SCP */
+  font-size: 2.5rem;
+  font-weight: 700;
+
+  @include responder(tablet){
+    font-size: 2rem;
+
+  }
+
+  @include responder(mobile){
+    font-size: 1.5rem;
+  }
+}
+
+.subtitulo {
+  margin: 0;
+  text-align: left;
+  margin-top: 15px;
+  color: #000000;
+  font-weight: 400;
+  font-size: 20px;
+
+
+  @include responder(tablet){
+    font-size: 18px;
+    font-weight: 400;
+    text-align: left;
+
+  }
+
+  @include responder(mobile){
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+  }
+}
+
+
+
+
+
+.content-area {
+  display: flex;
+  flex-direction: column;
+  padding: 20px; // Padding padrão
+  gap: 20px;     // substitui as margens entre as seções
+
+  @include responder(desktop) {
+    display: flex;
+    gap: 20px;
+  }
+
+}
+
+
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  width: 45%;
+
+
+
+  @include responder(mobile) {
+    gap: 10px;
+    flex-direction: column;
+  }
+  @include responder(tablet) {
+    gap: 15px;
+    flex-direction: column;
+  }
+  @include responder(desktop) {
+    gap: 30px;
+    flex-direction: row;
+  }
+
+}
+
+
+
+.textocard{
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* Centraliza H */
+  justify-content: center; /* Centraliza V */
+  text-align: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+
+h1{
+  font-weight: 600;
+}
+
+h3{
+  font-weight: 400;
+}
+
+
+
+
+
+.card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  width: 100%;
+
+
+  @include responder(mobile){
+    padding: 20px;
+
+  }
+
+  @include responder(tablet){
+    padding: 20px;
+  }
+}
+
+
+
+
+.btn{
+  color:#ffffff;
+  width: 195px;
+  height: 40px;
+  align-items: center;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  border: none;
+  display: flex;
+  justify-content: center; // Centraliza horizontalmente
+  align-items: center;     // Centraliza verticalmente
+
+}
+
+
+
+
+.titulocard{
+  color: $cor-logoscpp;
+}

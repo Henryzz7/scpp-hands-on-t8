@@ -1,0 +1,33 @@
+<app-header></app-header>
+
+<article class="parent" id="login-box">
+  <form class="box" [formGroup]="cadastroForm" (ngSubmit)="enviarSenha()">
+    <button type="button" (click)="router.navigate(['/login'])"><i class="bi bi-arrow-left"></i></button>
+    <h2 class="text-centered">Definir nova senha</h2>
+
+    <div class="row-dupla">
+      <div class="campo">
+        <label for="password">Senha</label>
+        <input type="password" id="password" formControlName="senha" placeholder="Mínimo 6 caracteres">
+        @if (cadastroForm.get('senha')?.invalid && cadastroForm.get('senha')?.touched) {
+          <small class="erro">A senha deve ter pelo menos 6 caracteres.</small>
+        }
+      </div>
+      <div class="campo">
+        <label for="confirmarSenha">Confirme sua senha</label>
+        <input type="password" id="confirmarSenha" formControlName="confirmarSenha" placeholder="*******">
+        @if (cadastroForm.hasError('mustMatch') && cadastroForm.get('confirmarSenha')?.touched) {
+          <small class="erro">As senhas não coincidem.</small>
+        }
+      </div>
+    </div>
+
+    @if (erro) {
+      <div class="erro">{{ erro }}</div>
+    }
+
+    <div id="submit-box">
+      <button type="submit" [disabled]="isSalvando">{{ isSalvando ? 'Salvando...' : 'Salvar nova senha' }}</button>
+    </div>
+  </form>
+</article>

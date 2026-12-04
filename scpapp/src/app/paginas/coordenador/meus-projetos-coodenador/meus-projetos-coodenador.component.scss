@@ -1,0 +1,706 @@
+@use 'mixins' as *;
+@use 'variaveis' as *;
+
+/* ==========================================================================
+   1. CABEÇALHO DA PÁGINA (Título e Campo de Busca)
+   --------------------------------------------------------------------------
+   Responsável por alinhar o título "Meus Projetos" à esquerda e o campo
+   de busca à direita.
+   ========================================================================== */
+
+/* * Container Flex:
+ * O 'justify-content: space-between' é o segredo aqui. Ele empurra o primeiro
+ * item (h2) para o início e o último (busca) para o final da linha.
+ */
+.topo-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  /* Garante que o texto e a busca estejam alinhados verticalmente */
+  margin-bottom: 20px;
+}
+
+/* Tipografia do Título */
+.topo-cabecalho h2 {
+  color: $cor-logoscpp;
+  /* Azul da identidade visual do SCP */
+  font-size: clamp(2rem, 5.2vw, 2.5rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* --- Componente de Busca (Input + Botão unificados) --- */
+
+/* * Wrapper da busca:
+ * 'gap: 0' é essencial para colar o input no botão, criando a ilusão
+ * de um componente único.
+ */
+.caixa-busca {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  width: min(100%, 460px);
+  margin-left: auto;
+}
+
+/* Campo de texto da busca */
+.caixa-busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+  /* Arredonda apenas os cantos da ESQUERDA (topo-esq, topo-dir, base-dir, base-esq) */
+  border-radius: 6px 0 0 6px;
+  width: auto;
+  margin: 0;
+  background-color: white;
+}
+
+/* Botão "Procurar" */
+.caixa-busca button {
+  padding: 8px 20px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-left: none;
+  /* Remove a borda esquerda para não duplicar com a do input */
+  border-radius: 0 6px 6px 0;
+  /* Arredonda apenas os cantos da DIREITA */
+  cursor: pointer;
+  color: #555;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   2. NAVEGAÇÃO POR ABAS (Tabs)
+   --------------------------------------------------------------------------
+   Menu de navegação horizontal que alterna entre Visão Geral e Listas.
+   ========================================================================== */
+
+.abas-navegacao {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(52, 74, 135, 0.45) transparent;
+  scroll-snap-type: x proximity;
+  padding-inline: 2px;
+  padding-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.abas-navegacao::-webkit-scrollbar {
+  height: 4px;
+}
+
+.abas-navegacao::-webkit-scrollbar-thumb {
+  background: rgba(52, 74, 135, 0.45);
+  border-radius: 999px;
+}
+
+.abas-navegacao::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Estilo padrão do link da aba (inativo) */
+.aba {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: #666;
+  font-weight: 600;
+  font-size: 0.98rem;
+  white-space: nowrap;
+  padding-bottom: 9px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+/* Estado Hover (ao passar o mouse) */
+.aba:hover {
+  color: $cor-logoscpp;
+}
+
+/* * Estado Ativo:
+ * Esta classe é controlada pelo Angular ([class.ativa]="...").
+ * Indica visualmente qual aba está selecionada no momento.
+ */
+.aba.ativa {
+  color: $cor-logoscpp;
+  border-bottom: 3px solid $cor-logoscpp;
+  /* Linha azul de destaque */
+}
+
+/* Linha decorativa que atravessa toda a largura abaixo das abas */
+.divisor-abas {
+  width: 100%;
+  height: 1px;
+  background-color: #d1d1d1;
+  margin-top: -1px;
+  /* Sobe 1px para conectar perfeitamente com a borda da aba ativa */
+  margin-bottom: 28px;
+}
+
+
+/* ==========================================================================
+  3. VISÃO KANBAN (Cards estilo Figma)
+  --------------------------------------------------------------------------
+  Layout de colunas e cartões minimalistas flutuantes.
+  ========================================================================== */
+
+/* Grid Flex para as 3 colunas (Andamento, Revisão, Rejeitados) */
+.grade-colunas {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+/* Configuração de cada coluna individual */
+.coluna {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+/* Cartão base */
+.cartao-figma {
+  background: #ffffff;
+  border: 1px solid #d0d7ea;
+  border-radius: 10px;
+  padding: 16px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(27, 45, 96, 0.07);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  cursor: pointer;
+}
+.cartao-figma:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 46, 164, 0.4);
+  box-shadow: 0 12px 24px rgba(27, 45, 96, 0.11);
+}
+
+/* Títulos das Colunas (Ex: "EM ANDAMENTO") */
+.titulo-coluna {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #444;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Indicadores visuais (bolinhas) de status */
+.ponto-status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ponto-status.azul {
+  background-color: #002ea4;
+}
+
+.ponto-status.amarelo {
+  background-color: #eebb28;
+}
+
+.ponto-status.vermelho {
+  background-color: #e44545;
+}
+
+/* Hierarquia Visual: Texto secundário (Curso) */
+.texto-curso {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+  color: #888;
+  /* Contraste baixo para não brigar com o título */
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* Hierarquia Visual: Texto primário (Título do Projeto) */
+.titulo-projeto {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #222;
+  /* Quase preto para leitura fácil */
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Rodapé do card com ícones */
+.icones-rodape {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+  color: #999;
+}
+
+.icones-rodape .icone {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.icones-rodape .icone:hover {
+  background: #f5f7ff;
+  border-color: #d0d7ea;
+}
+
+.icones-rodape .icone span {
+  font-size: 20px;
+}
+
+/* Estilo para feedback visual quando a lista está vazia */
+.texto-vazio {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+
+/* ==========================================================================
+  4. VISÃO DE LISTA (Tabela)
+  --------------------------------------------------------------------------
+  Estilização da tabela clássica para quando o usuário sai da Visão Geral.
+  ========================================================================== */
+
+/* Container branco que encapsula a tabela */
+.container-tabela {
+  background-color: white;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  overflow: hidden;
+  /* Corta o conteúdo que passar das bordas arredondadas */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.table-responsive .table {
+  min-width: 680px;
+}
+
+.lista-mobile-projetos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.item-projeto-mobile {
+  border: 1px solid #d7deef;
+  border-radius: 10px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.item-titulo-mobile {
+  margin: 0 0 10px;
+  color: $cor-logoscpp;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.item-linha-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.item-label-mobile {
+  font-size: 0.85rem;
+  color: #6b748a;
+  font-weight: 600;
+}
+
+.item-valor-mobile {
+  font-size: 0.88rem;
+  color: #2c3858;
+  text-align: right;
+}
+
+.item-acoes-mobile {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.texto-vazio-lista {
+  margin: 0;
+  text-align: left;
+  color: #777;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f6f8ff;
+}
+
+.titulo-cabecalho-tabela {
+  padding: 20px;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+/* Feedback de tabela vazia */
+.linha-vazia td {
+  padding: 40px;
+  text-align: center;
+  color: #777;
+}
+
+/* --- Badges (Etiquetas Coloridas) --- */
+.badge-status {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(24, 126, 3);
+  display: inline-block;
+  color: white;
+}
+
+/* Variações de cor para os status */
+.badge-status.amarelo {
+  background-color: #eebb28;
+  color: white;
+}
+
+.badge-status.verde {
+  background-color: #00a651;
+  color: white;
+}
+
+.badge-status.vermelho {
+  background-color: #e44545;
+  color: white;
+}
+
+/* Botões de ícone (ex: Olho, Lápis) dentro da tabela */
+.botao-acao {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+  transition: all 0.2s;
+}
+
+.botao-acao:hover {
+  background-color: #f0f0f0;
+}
+
+.botao-acao .material-icons-outlined {
+  font-size: 18px;
+  color: #666;
+}
+
+/* Rodapé da tabela ("Exibindo X resultados") */
+.rodape-tabela {
+  padding: 15px 20px;
+  font-size: 0.85rem;
+  color: #666;
+  background-color: #fcfcfc;
+  border-top: 1px solid #eee;
+}
+
+@include responder(tablet) {
+  .topo-cabecalho {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .topo-cabecalho h2 {
+    font-size: clamp(1.9rem, 6.8vw, 2.3rem);
+  }
+
+  .caixa-busca {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .abas-navegacao {
+    gap: 12px;
+  }
+
+  .aba {
+    font-size: 0.95rem;
+  }
+
+  .grade-colunas {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .titulo-coluna {
+    margin-bottom: 14px;
+  }
+}
+
+/* ==========================================================================
+  5. MODAIS (Preview + Equipe)
+  ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 999;
+}
+
+.modal {
+    display: block;
+    position: relative;
+    width: min(980px, 100%);
+    max-height: 90vh;
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #d0d7ea;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  padding: 18px 20px 16px;
+}
+
+.modal-equipe {
+  width: min(860px, 100%);
+  padding: 0;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d0d7ea;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modal-fechar .material-icons-outlined {
+  font-size: 18px;
+  color: #394b6d;
+}
+
+.modal-curso {
+  display: block;
+  color: #4b5f86;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.modal-titulo {
+  margin: 10px 0 14px;
+  color: $cor-logoscpp;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.modal-corpo{
+  overflow: hidden;
+  overflow-wrap: break-word;
+
+
+}
+
+.modal-corpo h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 900;
+  color: $cor-logoscpp;
+}
+
+.modal-corpo p {
+  margin: 0;
+  color: #394b6d;
+  line-height: 1.6;
+}
+
+.modal-acoes {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-acoes-direita {
+  justify-content: flex-end;
+  padding: 14px 16px 16px;
+}
+
+.btn-modal {
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  padding: 0 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-modal.btn-cinza {
+  background: #6e6e6e;
+  color: #ffffff;
+}
+
+.btn-modal.btn-azul {
+  background: #002ea4;
+  color: #ffffff;
+}
+
+.modal-equipe-topo {
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid #e9edf8;
+}
+
+.modal-equipe-topo h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: #233455;
+}
+
+.modal-equipe-conteudo {
+  padding: 16px;
+}
+
+.modal-tabela {
+  border: 1px solid #d0d7ea;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.badge-papel {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #ecf2ff;
+  color: #002ea4;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+@include responder(mobile) {
+  .topo-cabecalho {
+    gap: 10px;
+  }
+
+  .topo-cabecalho h2 {
+    font-size: clamp(1.8rem, 9vw, 2.2rem);
+  }
+
+  .caixa-busca input {
+    padding: 8px 12px;
+  }
+
+  .caixa-busca button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .abas-navegacao {
+    gap: 10px;
+    padding-bottom: 5px;
+  }
+
+  .aba {
+    font-size: 0.9rem;
+    padding-bottom: 8px;
+  }
+
+  .divisor-abas {
+    margin-bottom: 22px;
+  }
+
+  .cartao-figma {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .lista-mobile-projetos {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .item-projeto-mobile {
+    padding: 11px;
+  }
+
+  .item-titulo-mobile {
+    font-size: 0.98rem;
+  }
+
+  .badge-status {
+    max-width: 100%;
+    font-size: 0.7rem;
+    padding: 5px 9px;
+  }
+
+  .item-valor-mobile {
+    font-size: 0.82rem;
+  }
+
+  .texto-vazio {
+    width: 100%;
+    text-align: left;
+  }
+
+  .modal-titulo {
+    font-size: 24px;
+  }
+
+  .modal-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .btn-modal {
+    width: 100%;
+  }
+}
+

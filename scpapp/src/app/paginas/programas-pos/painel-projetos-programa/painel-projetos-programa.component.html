@@ -1,0 +1,66 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Painel do Programa de Pós-Graduação</h2>
+      </div>
+      <h3 class="subtitulo">Abaixo estão os projetos de pós-graduação aguardando sua avaliação.</h3>
+      <hr class="linha" />
+    </header>
+
+    <div>
+      <article class="card-lista">
+        <h3 class="card-titulo">Projetos aguardando aprovação</h3>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 26%">Título do Projeto</th>
+                <th style="width: 20%">Coordenador</th>
+                <th style="width: 14%">Data de Início</th>
+                <th style="width: 20%">Situação no Programa</th>
+                <th class="text-center" style="width: 20%">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (projeto of projetosSubmetidos; track projeto.id ?? projeto.titulo) {
+                <tr>
+                  <td>{{ projeto.titulo }}</td>
+                  <td>{{ getCoordenadorLabel(projeto.coordenadorId) }}</td>
+                  <td>{{ formatarDataPtBr(projeto.dataInicio) }}</td>
+                  <td>{{ getSituacaoPrograma(projeto) }}</td>
+                  <td class="acoes-cell">
+                    <div class="acoes">
+                      <button
+                        class="btn btn-cinza btn-sm"
+                        [disabled]="loading.ativo()"
+                        (click)="abrirDetalhesProjeto(projeto)">
+                        Ver detalhes
+                      </button>
+                      <button
+                        class="btn btn-azul btn-sm"
+                        [disabled]="loading.ativo()"
+                        (click)="abrirTelaAvaliacao(projeto)">
+                        Avaliar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="linha-vazia">Nenhum projeto submetido até o momento.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>

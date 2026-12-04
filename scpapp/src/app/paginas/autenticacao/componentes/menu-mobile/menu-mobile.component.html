@@ -1,0 +1,43 @@
+@if (isMobile()) {
+  <div class="container-menu">
+    <header class="menu">
+      <div class="cima">
+        <a class="logo-link" [routerLink]="homeLink()" title="Voltar para Home">
+          <img src="/SCPP - AZUL[SEM NOME].png" alt="logo scpp" height="40px">
+        </a>
+        <a class="logo-link" [routerLink]="homeLink()" title="Voltar para Home">
+          <img src="/Ufac_logo.png" alt="logo ufac" height="40px">
+        </a>
+      </div>
+    </header>
+
+    <footer class="menubaixo">
+      <div class="scroll-wrapper">
+        <nav #navList class="baixo" aria-label="Navegacao rapida" (scroll)="onNavScroll()">
+          @for (item of itensMenu(); track item.link) {
+            <a
+              [routerLink]="item.link"
+              [title]="item.label"
+              [class.ativo]="isAt(item.link)"
+              [attr.aria-current]="isAt(item.link) ? 'page' : null">
+              <img [src]="item.icon" [alt]="item.label" height="30px">
+              <span>{{ item.label }}</span>
+            </a>
+          }
+        </nav>
+
+        @if (mostrarHintEsquerda()) {
+          <div class="hint-lateral hint-lateral-esquerda" aria-hidden="true">
+            <span class="hint-seta hint-seta-esquerda"></span>
+          </div>
+        }
+
+        @if (mostrarHintDireita()) {
+          <div class="hint-lateral hint-lateral-direita" aria-hidden="true">
+            <span class="hint-seta hint-seta-direita"></span>
+          </div>
+        }
+      </div>
+    </footer>
+  </div>
+}

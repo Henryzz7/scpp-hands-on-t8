@@ -1,0 +1,266 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+:root {
+  --mobile-bottom-nav-space: 96px;
+  --mobile-action-height: 44px;
+  --mobile-action-font-size: 0.95rem;
+  --mobile-action-radius: 10px;
+  --mobile-action-padding-x: 14px;
+}
+
+.topo-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.topo-cabecalho h2 {
+  color: $cor-logoscpp;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+
+  @include responder(tablet) {
+    font-size: 2rem;
+  }
+
+  @include responder(mobile) {
+    font-size: 1.35rem;
+  }
+}
+
+.subtitulo {
+  margin: 0;
+  margin-top: 10px;
+  color: #444d63;
+  font-weight: 500;
+  font-size: 18px;
+  text-align: left;
+
+  @include responder(tablet) {
+    font-size: 18px;
+  }
+
+  @include responder(mobile) {
+    font-size: 12px;
+  }
+}
+
+.linha {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #848B9D;
+  margin: 0.9rem 0 1.2rem;
+}
+
+.parent {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+
+  @include responder(mobile) {
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+  }
+}
+
+.content-area {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+}
+
+.main {
+  flex: 1;
+  background-image: linear-gradient(0deg, #c8d5f7, white);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  @include responder(mobile) {
+    padding-bottom: calc(var(--mobile-bottom-nav-space) + env(safe-area-inset-bottom, 0px) + 12px);
+    scroll-padding-bottom: calc(var(--mobile-bottom-nav-space) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+}
+
+.extra {
+  flex: 1;
+}
+
+app-menu-mobile {
+  display: block;
+  width: 100%;
+}
+
+.side {
+  flex-shrink: 0;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+
+  @include responder(mobile) {
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  @include responder(tablet) {
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  @include responder(desktop) {
+    gap: 30px;
+    flex-direction: row;
+  }
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 24px 18px;
+  border: 1px solid #b0bad2;
+  box-shadow: 0 4px 3px rgba(164, 164, 164, 0.5);
+  text-align: left;
+
+  @include responder(mobile) {
+    padding: 20px 14px;
+  }
+}
+
+.cards-container .card {
+  flex: 3;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @include responder(mobile) {
+    min-height: 220px;
+  }
+}
+
+.textocard {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.textocard p {
+  margin: 0;
+}
+
+.btn-azul {
+  background-color: $cor-logoscpp;
+}
+
+.btn-amarelo {
+  background-color: $cor-amarelo;
+}
+
+.btn-vermelho {
+    background-color: $cor-vermelho;
+    color: white;
+    /* Azul escuro do botão */
+}
+
+.btn-verde {
+    background-color: $cor-verde;
+    color: white;
+    /* Verde do botão */
+}
+
+.btn-cinza {
+  background-color: $cor-cinza;
+}
+
+.btn-azul,
+.btn-amarelo,
+.btn-vermelho,
+.btn-verde,
+.btn-cinza {
+  color: #ffffff;
+  border-color: transparent;
+  opacity: 1;
+  transition: filter 0.15s ease;
+}
+
+.btn-azul:hover,
+.btn-azul:focus,
+.btn-azul:active {
+  background-color: $cor-logoscpp;
+  border-color: $cor-logoscpp;
+  color: #ffffff;
+}
+
+.btn-amarelo:hover,
+.btn-amarelo:focus,
+.btn-amarelo:active {
+  background-color: $cor-amarelo;
+  border-color: $cor-amarelo;
+  color: #ffffff;
+}
+
+.btn-vermelho:hover,
+.btn-vermelho:focus,
+.btn-vermelho:active {
+  background-color: $cor-vermelho;
+  border-color: $cor-vermelho;
+  color: #ffffff;
+}
+
+.btn-verde:hover,
+.btn-verde:focus,
+.btn-verde:active {
+  background-color: $cor-verde;
+  border-color: $cor-verde;
+  color: #ffffff;
+}
+
+.btn-cinza:hover,
+.btn-cinza:focus,
+.btn-cinza:active {
+  background-color: $cor-cinza;
+  border-color: $cor-cinza;
+  color: #ffffff;
+}
+
+.btn-azul:hover,
+.btn-amarelo:hover,
+.btn-vermelho:hover,
+.btn-verde:hover,
+.btn-cinza:hover {
+  filter: brightness(0.94);
+}
+
+.btn-azul:active,
+.btn-amarelo:active,
+.btn-vermelho:active,
+.btn-verde:active,
+.btn-cinza:active {
+  filter: brightness(0.9);
+  opacity: 1;
+}
+
+.btn .material-icons-outlined {
+  font-size: 18px;
+}
+
+a {
+  text-decoration: none;
+}
+

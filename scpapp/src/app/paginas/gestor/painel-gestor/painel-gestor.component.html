@@ -1,0 +1,182 @@
+﻿<div class="parent">
+  @if (isMobile()) {
+  <app-menu-mobile></app-menu-mobile>
+  } @else {
+  <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Painel do Gestor</h2>
+      </div>
+      <h3 class="subtitulo">
+        Abaixo estão os projetos em avaliação no fluxo (Centro e Gestor).
+      </h3>
+      <hr class="linha" />
+    </header>
+
+    <div class="painel-wrapper">
+      <article class="card-lista">
+        <h3 class="card-titulo">Usuários com Cadastro Pendente</h3>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="col-principal">Nome Completo</th>
+                <th class="col-secundaria">Email</th>
+                <th class="col-data">Data do Cadastro</th>
+                <th class="col-acoes text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (usuario of usuariosPendentes; track usuario.id ?? usuario.email) {
+              <tr>
+                <td>{{ usuario.nome }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ formatarDataPtBr(usuario.dataNascimento) }}</td>
+                <td class="acoes">
+                  <button class="btn-icone" title="Ver" [disabled]="loading.ativo()"
+                    (click)="abrirDetalhesUsuario(usuario)">
+                    <span class="material-icons-outlined">visibility</span>
+                  </button>
+                  <button class="btn-icone" title="Anexar" [disabled]="loading.ativo()" (click)="acaoUsuarioEmBreve()">
+                    <span class="material-icons-outlined">link</span>
+                  </button>
+                  <button class="btn btn-verde btn-sm" [disabled]="loading.ativo()" (click)="aprovar(usuario)">
+                    Aprovar
+                  </button>
+                  <button class="btn btn-vermelho btn-sm" [disabled]="loading.ativo()" (click)="reprovar(usuario)">
+                    Reprovar
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr class="linha-vazia">
+                <td colspan="4">Nenhum usuário pendente.</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card-lista">
+        <h3 class="card-titulo">Projetos em Avaliação no Centro</h3>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="col-principal">Título do Projeto</th>
+                <th class="col-secundaria">Coordenador</th>
+                <th class="col-data">Data de Início</th>
+                <th class="col-acoes text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (projeto of projetosAguardandoCentro; track projeto.id ?? projeto.titulo) {
+              <tr>
+                <td>{{ projeto.titulo }}</td>
+                <td>{{ getCoordenadorLabel(projeto.coordenadorId) }}</td>
+                <td>{{ formatarDataPtBr(projeto.dataInicio) }}</td>
+                <td class="acoes">
+                  <button class="btn-icone" title="Ver" [disabled]="loading.ativo()"
+                    (click)="abrirDetalhesProjeto(projeto)">
+                    <span class="material-icons-outlined">visibility</span>
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr class="linha-vazia">
+                <td colspan="4">Nenhum projeto aguardando avaliação do centro.</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card-lista">
+        <h3 class="card-titulo">Projetos Aguardando Avaliação do Gestor</h3>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="col-principal">Título do Projeto</th>
+                <th class="col-secundaria">Coordenador</th>
+                <th class="col-data">Data de Início</th>
+                <th class="col-acoes text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (projeto of projetosSubmetidos; track projeto.id ?? projeto.titulo) {
+              <tr>
+                <td>{{ projeto.titulo }}</td>
+                <td>{{ getCoordenadorLabel(projeto.coordenadorId) }}</td>
+                <td>{{ formatarDataPtBr(projeto.dataInicio) }}</td>
+                <td class="acoes">
+                  <button class="btn-icone" title="Ver" [disabled]="loading.ativo()"
+                    (click)="abrirDetalhesProjeto(projeto)">
+                    <span class="material-icons-outlined">visibility</span>
+                  </button>
+                  <button class="btn-icone" title="Anexar" [disabled]="loading.ativo()"
+                    (click)="abrirAnexarProjeto(projeto)">
+                    <span class="material-icons-outlined">link</span>
+                  </button>
+                  <button class="btn btn-verde btn-sm" [disabled]="loading.ativo()" (click)="aprovarProjeto(projeto)">
+                    Aprovar
+                  </button>
+                  <button class="btn btn-vermelho btn-sm" [disabled]="loading.ativo()"
+                    (click)="reprovarProjeto(projeto)">
+                    Reprovar
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr class="linha-vazia">
+                <td colspan="4">Nenhum projeto submetido até o momento.</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card-lista">
+        <h3 class="card-titulo">Projetos Aguardando Encerramento</h3>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="col-principal">Título do Projeto</th>
+                <th class="col-secundaria">Coordenador</th>
+                <th class="col-data">Data de Término</th>
+                <th class="col-acoes text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (projeto of projetosAguardandoEncerramento; track projeto.id ?? projeto.titulo) {
+              <tr>
+                <td>{{ projeto.titulo }}</td>
+                <td>{{ getCoordenadorLabel(projeto.coordenadorId) }}</td>
+                <td>{{ formatarDataPtBr(projeto.dataFim) }}</td>
+                <td class="acoes">
+                  <button class="btn-icone" title="Ver" [disabled]="loading.ativo()"
+                    (click)="abrirDetalhesProjeto(projeto)">
+                    <span class="material-icons-outlined">visibility</span>
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr class="linha-vazia">
+                <td colspan="4">Nenhum projeto aguardando encerramento.</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,494 @@
+﻿<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="topo-cabecalho">
+      <h2>Meus projetos</h2>
+      <div class="caixa-busca">
+        <input
+          type="text"
+          placeholder="Buscar projeto..."
+          (input)="termoBusca = $any($event.target).value"
+        />
+        <button type="button">Procurar</button>
+      </div>
+    </header>
+
+    <nav class="abas-navegacao">
+      <a
+        (click)="setAba('visao-geral')"
+        [class.ativa]="abaAtual === 'visao-geral'"
+        class="aba"
+        >Visão Geral</a
+      >
+      <a
+        (click)="setAba('andamento')"
+        [class.ativa]="abaAtual === 'andamento'"
+        class="aba"
+        >Projetos em Andamento</a
+      >
+      <a
+        (click)="setAba('revisao')"
+        [class.ativa]="abaAtual === 'revisao'"
+        class="aba"
+        >Projetos em Revisão</a
+      >
+      <a
+        (click)="setAba('avaliados')"
+        [class.ativa]="abaAtual === 'avaliados'"
+        class="aba"
+        >Projetos Avaliados</a
+      >
+      <a
+        (click)="setAba('finalizados')"
+        [class.ativa]="abaAtual === 'finalizados'"
+        class="aba"
+        >Projetos Finalizados</a
+      >
+    </nav>
+
+    <div class="divisor-abas"></div>
+
+    @if (abaAtual === "visao-geral") {
+      <div class="grade-colunas">
+        <div class="coluna">
+          <h3 class="titulo-coluna">
+            <span class="ponto-status azul"></span> Em andamento
+          </h3>
+
+          @for (projeto of projetosAndamento; track projeto.id) {
+            <div
+              class="cartao-figma"
+              role="button"
+              tabindex="0"
+              (click)="abrirModalProjeto(projeto)"
+            >
+              <span class="texto-curso">{{ projeto.centroLotacao }}</span>
+              <h4 class="titulo-projeto">{{ projeto.titulo }}</h4>
+              <div class="icones-rodape">
+                <button
+                  class="icone"
+                  type="button"
+                  title="Equipe"
+                  (click)="$event.stopPropagation(); abrirModalEquipe(projeto)"
+                >
+                  <span class="material-icons-outlined">people</span>
+                </button>
+                <button
+                  class="icone"
+                  type="button"
+                  title="Anexos"
+                  (click)="$event.stopPropagation(); irParaAnexos(projeto)"
+                >
+                  <span class="material-icons-outlined">attach_file</span>
+                </button>
+              </div>
+            </div>
+          } @empty {
+            <p class="texto-vazio">Nenhum projeto aqui.</p>
+          }
+        </div>
+
+        <div class="coluna">
+          <h3 class="titulo-coluna">
+            <span class="ponto-status amarelo"></span> Em revisão
+          </h3>
+
+          @for (projeto of projetosRevisao; track projeto.id) {
+            <div
+              class="cartao-figma"
+              role="button"
+              tabindex="0"
+              (click)="abrirModalProjeto(projeto)"
+            >
+              <span class="texto-curso">{{ projeto.centroLotacao }}</span>
+              <span class="texto-curso">{{
+                projeto.status?.replaceAll("_", " ")
+              }}</span>
+              <h4 class="titulo-projeto">{{ projeto.titulo }}</h4>
+              <div class="icones-rodape">
+                <button
+                  class="icone"
+                  type="button"
+                  title="Equipe"
+                  (click)="$event.stopPropagation(); abrirModalEquipe(projeto)"
+                >
+                  <span class="material-icons-outlined">people</span>
+                </button>
+                <button
+                  class="icone"
+                  type="button"
+                  title="Anexos"
+                  (click)="$event.stopPropagation(); irParaAnexos(projeto)"
+                >
+                  <span class="material-icons-outlined">attach_file</span>
+                </button>
+              </div>
+            </div>
+          } @empty {
+            <p class="texto-vazio">Nenhum projeto aqui.</p>
+          }
+        </div>
+
+        <div class="coluna">
+          <h3 class="titulo-coluna">
+            <span class="ponto-status vermelho"></span> Rejeitados
+          </h3>
+
+          @for (projeto of projetosRejeitados; track projeto.id) {
+            <div
+              class="cartao-figma"
+              role="button"
+              tabindex="0"
+              (click)="abrirModalProjeto(projeto)"
+            >
+              <span class="texto-curso">{{ projeto.centroLotacao }}</span>
+              <h4 class="titulo-projeto">{{ projeto.titulo }}</h4>
+              <div class="icones-rodape">
+                <button
+                  class="icone"
+                  type="button"
+                  title="Equipe"
+                  (click)="$event.stopPropagation(); abrirModalEquipe(projeto)"
+                >
+                  <span class="material-icons-outlined">people</span>
+                </button>
+                <button
+                  class="icone"
+                  type="button"
+                  title="Anexos"
+                  (click)="$event.stopPropagation(); irParaAnexos(projeto)"
+                >
+                  <span class="material-icons-outlined">attach_file</span>
+                </button>
+              </div>
+            </div>
+          } @empty {
+            <p class="texto-vazio">Nenhum projeto aqui.</p>
+          }
+        </div>
+      </div>
+    }
+
+    @if (abaAtual !== "visao-geral") {
+      <div class="container-tabela">
+        <h3 class="titulo-cabecalho-tabela">
+          @switch (abaAtual) {
+            @case ("andamento") {
+              <span>Projetos em Andamento</span>
+            }
+            @case ("revisao") {
+              <span>Projetos em Revisão</span>
+            }
+            @case ("avaliados") {
+              <span>Projetos Avaliados</span>
+            }
+            @case ("finalizados") {
+              <span>Projetos Finalizados</span>
+            }
+          }
+        </h3>
+
+        @if (isMobile()) {
+          <div class="lista-mobile-projetos">
+            @for (projeto of projetosDaAbaAtual; track projeto.id) {
+              <article class="item-projeto-mobile">
+                <h4 class="item-titulo-mobile">{{ projeto.titulo }}</h4>
+
+                <div class="item-linha-mobile">
+                  <span class="item-label-mobile">Status</span>
+                  <span
+                    class="badge-status"
+                    [ngClass]="{
+                      amarelo:
+                        projeto.status === 'EM_ANDAMENTO' ||
+                        projeto.status ===
+                          'AGUARDANDO_VALIDACAO_CONSELHO_PROGRAMA' ||
+                        projeto.status ===
+                          'AGUARDANDO_VALIDACAO_CONSELHO_CENTRO' ||
+                        projeto.status === 'AGUARDANDO_VALIDACAO' ||
+                        projeto.status === 'AGUARDANDO_APROVACAO',
+
+                      verde:
+                        projeto.status === 'APROVADO' ||
+                        projeto.status === 'VALIDADO_CONSELHO_PROGRAMA' ||
+                        projeto.status === 'VALIDADO_CONSELHO_CENTRO' ||
+                        projeto.status === 'CONCLUIDO',
+
+                      vermelho:
+                        projeto.status === 'REPROVADO' ||
+                        projeto.status === 'REPROVADO_CONSELHO_PROGRAMA' ||
+                        projeto.status === 'REPROVADO_CONSELHO_CENTRO' ||
+                        projeto.status === 'CANCELADO',
+                    }"
+                  >
+                    {{ projeto.status }}
+                  </span>
+                </div>
+
+                <div class="item-linha-mobile">
+                  <span class="item-label-mobile">Vigência</span>
+                  <span class="item-valor-mobile">
+                    {{ projeto.dataInicio + " - " + projeto.dataFim }}
+                  </span>
+                </div>
+
+                <div class="item-acoes-mobile">
+                  <button
+                    class="botao-acao"
+                    type="button"
+                    title="Ver Detalhes"
+                    (click)="irParaDetalhes(projeto)"
+                  >
+                    <span class="material-icons-outlined">visibility</span>
+                  </button>
+                  <button
+                    class="botao-acao"
+                    type="button"
+                    title="Gerar PDF"
+                    (click)="gerarPdf(projeto)"
+                  >
+                    <span class="material-icons-outlined">edit</span>
+                  </button>
+                </div>
+              </article>
+            } @empty {
+              <p class="texto-vazio-lista">
+                Nenhum projeto encontrado nesta categoria.
+              </p>
+            }
+          </div>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 40%">Título do Projeto</th>
+                  <th style="width: 15%">Status</th>
+                  <th style="width: 30%">Vigência</th>
+                  <th style="width: 15%">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (projeto of projetosDaAbaAtual; track projeto.id) {
+                  <tr>
+                    <td>{{ projeto.titulo }}</td>
+                    <td>
+                      <span
+                        class="badge-status"
+                        [ngClass]="{
+                          amarelo:
+                            projeto.status === 'EM_ANDAMENTO' ||
+                            projeto.status ===
+                              'AGUARDANDO_VALIDACAO_CONSELHO_PROGRAMA' ||
+                            projeto.status ===
+                              'AGUARDANDO_VALIDACAO_CONSELHO_CENTRO' ||
+                            projeto.status === 'AGUARDANDO_VALIDACAO' ||
+                            projeto.status === 'AGUARDANDO_APROVACAO',
+
+                          verde:
+                            projeto.status === 'APROVADO' ||
+                            projeto.status === 'VALIDADO_CONSELHO_PROGRAMA' ||
+                            projeto.status === 'VALIDADO_CONSELHO_CENTRO' ||
+                            projeto.status === 'CONCLUIDO',
+
+                          vermelho:
+                            projeto.status === 'REPROVADO' ||
+                            projeto.status === 'REPROVADO_CONSELHO_PROGRAMA' ||
+                            projeto.status === 'REPROVADO_CONSELHO_CENTRO' ||
+                            projeto.status === 'CANCELADO',
+                        }"
+                      >
+                        {{ projeto.status }}
+                      </span>
+                    </td>
+                    <td>
+                      {{
+                        formatarVigencia(projeto.dataInicio, projeto.dataFim)
+                      }}
+                    </td>
+                    <td>
+                      <button
+                        class="botao-acao"
+                        type="button"
+                        title="Ver Detalhes"
+                        (click)="irParaDetalhes(projeto)"
+                      >
+                        <span class="material-icons-outlined">visibility</span>
+                      </button>
+                      <button
+                        class="botao-acao"
+                        type="button"
+                        title="Gerar PDF"
+                        (click)="gerarPdf(projeto)"
+                      >
+                        <span class="material-icons-outlined">edit</span>
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr class="linha-vazia">
+                    <td colspan="4" class="text-center">
+                      Nenhum projeto encontrado nesta categoria.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        <div class="rodape-tabela">
+          Exibindo {{ projetosDaAbaAtual.length }} resultados
+        </div>
+      </div>
+    }
+  </main>
+</div>
+
+@if (projetoEmModal) {
+  <div class="modal-backdrop" (click)="fecharModalProjeto()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button
+        class="modal-fechar"
+        type="button"
+        title="Fechar"
+        (click)="fecharModalProjeto()"
+      >
+        <span class="material-icons-outlined">close</span>
+      </button>
+
+      <span class="modal-curso">{{ projetoEmModal.centroLotacao }}</span>
+      <h3 class="modal-titulo">{{ projetoEmModal.titulo }}</h3>
+
+      <div class="modal-corpo">
+        @if (detalhesProjetoModal) {
+          @if (detalhesProjetoModal.resumo) {
+            <h4>Resumo:</h4>
+            <p>{{ detalhesProjetoModal.resumo }}</p>
+          }
+
+          @if (detalhesProjetoModal.palavrasChave) {
+            <h4>Palavras-chave:</h4>
+            <p>{{ detalhesProjetoModal.palavrasChave }}</p>
+          }
+
+          @if (detalhesProjetoModal.objetivos) {
+            <h4>Objetivos:</h4>
+            <p>{{ detalhesProjetoModal.objetivos }}</p>
+          }
+
+          @if (detalhesProjetoModal.metodologia) {
+            <h4>Metodologia:</h4>
+            <p>{{ detalhesProjetoModal.metodologia }}</p>
+          }
+
+          @if (detalhesProjetoModal.agenciaFinanciadora) {
+            <h4>Agência Financiadora:</h4>
+            <p>{{ detalhesProjetoModal.agenciaFinanciadora }}</p>
+          }
+
+          @if (detalhesProjetoModal.valorFomento) {
+            <h4>Valor do Fomento:</h4>
+            <p>{{ detalhesProjetoModal.valorFomento }}</p>
+          }
+
+          @if (
+            !detalhesProjetoModal.resumo &&
+            !detalhesProjetoModal.palavrasChave &&
+            !detalhesProjetoModal.objetivos &&
+            !detalhesProjetoModal.metodologia &&
+            !detalhesProjetoModal.agenciaFinanciadora &&
+            !detalhesProjetoModal.valorFomento
+          ) {
+            <p class="texto-vazio">
+              Nenhum detalhe informado para este projeto.
+            </p>
+          }
+        } @else {
+          <p class="texto-vazio">Nenhum detalhe informado para este projeto.</p>
+        }
+      </div>
+
+      <div class="modal-acoes">
+        <button
+          class="btn-modal btn-cinza"
+          type="button"
+          (click)="fecharModalProjeto()"
+        >
+          Fechar
+        </button>
+        <button
+          class="btn-modal btn-azul"
+          type="button"
+          (click)="irParaDetalhes(projetoEmModal)"
+        >
+          Ver página completa
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (projetoEquipeEmModal) {
+  <div class="modal-backdrop" (click)="fecharModalEquipe()">
+    <div class="modal modal-equipe" (click)="$event.stopPropagation()">
+      <div class="modal-equipe-topo">
+        <h3>Equipe do Projeto: {{ projetoEquipeEmModal.titulo }}</h3>
+      </div>
+
+      <div class="modal-equipe-conteudo">
+        <div class="table-responsive modal-tabela">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Nome Completo</th>
+                <th>Papel</th>
+                <th>CPF</th>
+                <th>Curso</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (carregandoEquipe) {
+                <tr class="linha-vazia">
+                  <td colspan="4" class="text-center">Carregando equipe...</td>
+                </tr>
+              } @else {
+                @for (membro of equipeDetalhada; track membro.id) {
+                  <tr>
+                    <td>{{ membro.nome }}</td>
+                    <td>
+                      <span class="badge-papel">{{ membro.papel }}</span>
+                    </td>
+                    <td>{{ membro.cpf }}</td>
+                    <td>{{ membro.curso }}</td>
+                  </tr>
+                } @empty {
+                  <tr class="linha-vazia">
+                    <td colspan="4" class="text-center">
+                      Equipe não informada.
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-acoes modal-acoes-direita">
+        <button
+          class="btn-modal btn-cinza"
+          type="button"
+          (click)="fecharModalEquipe()"
+        >
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+}

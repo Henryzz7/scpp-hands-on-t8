@@ -1,0 +1,49 @@
+@use "variaveis" as *;
+@use "mixins" as *;
+
+
+
+
+
+//configurações tabela
+.table-responsive {
+  border-radius: 10px; // Ajuste o valor do arredondamento aqui
+  border: 1px solid #b0bad2; // Borda envolta da tabela
+  overflow: hidden; // Essencial para "cortar" as quinas das células e mostrar o border-radius
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1); // Sombra nas tabelas
+  height: auto; // Adapta o tamanho ao conteúdo
+  width: 40%;
+
+
+
+  .table {
+    margin-bottom: 0; // Remove margem extra para não quebrar o layout
+    border: none;
+    height: auto; // Adapta o tamanho ao conteúdo
+
+    > :not(caption) > * > * {
+      border: none; // Remove bordas internas
+    }
+
+    &.table-bordered {
+      border-color: #dcdcdc;
+      th,
+      td {
+        border-color: #dcdcdc;
+      }
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none; // Remove a borda inferior da ultima linha da tabela
+    }
+  }
+
+  @include responder(tablet) {
+    width: 65%;
+  }
+
+  @include responder(mobile) {
+    width: 100%;
+  }
+}
+

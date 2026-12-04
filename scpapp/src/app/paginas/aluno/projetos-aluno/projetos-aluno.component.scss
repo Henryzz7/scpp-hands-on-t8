@@ -1,0 +1,213 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+
+.table-responsive {
+  border-radius: 10px; // Ajuste o valor do arredondamento aqui
+  border: 1px solid #dcdcdc; // Uma borda leve para definir o contorno
+  overflow-x: auto; // Essencial para "cortar" as quinas das células
+
+  .table {
+    margin-bottom: 0; // Remove margem extra para não quebrar o layout
+    border: none;
+
+    > :not(caption) > * > * {
+    border-color: #dcdcdc;
+    border-bottom-width: 1px;
+  }
+
+  &.table-bordered {
+    border-color: #dcdcdc;
+    th, td {
+      border-color: #dcdcdc;
+    }
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none; // Remove a borda inferior da ultima linha da tabela
+  }
+}
+
+// Opcional: Remover a linha do topo do thead que o Bootstrap às vezes força
+.btn-wrapper {
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+
+
+
+
+
+
+
+
+.side {
+  flex-shrink: 0;
+}
+
+app-menu-mobile {
+  display: block;
+  width: 100%;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+}
+
+.topo-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.topo-cabecalho h2 {
+  color: $cor-logoscpp;
+  font-size: 2.5rem;
+  font-weight: 700;
+
+  @include responder(tablet){
+    font-size: 2rem;
+  }
+
+  @include responder(mobile){
+    font-size: 1.5rem;
+  }
+}
+
+.subtitulo {
+  margin: 0;
+  text-align: left;
+  margin-top: 15px;
+  color: #000000;
+  font-weight: 400;
+  font-size: 20px;
+
+  @include responder(tablet){
+    font-size: 18px;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  @include responder(mobile){
+    font-size: 12px;
+    font-weight: 400;
+    text-align: left;
+  }
+}
+
+
+
+
+h1{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 600;
+}
+
+
+
+p{
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* cores dos status */
+
+.badge-status {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  color: white;
+
+}
+
+
+.badge-status.amarelo {
+  background-color: #eebb28;
+  color: white;
+}
+
+.badge-status.verde {
+  background-color: #00a651;
+  color: white;
+}
+
+.badge-status.vermelho {
+  background-color: #e44545;
+  color: white;
+}
+
+
+
+
+/* botoes de açoes */
+
+
+.empytytd{
+  margin: 0px 0px 0px 0px;
+  padding: 20px;
+  color: #2e2e2e;
+  text-align: center;
+}
+
+
+
+// tira a quebra de linha que os icones estavam fazendo e centraliza eles na linha da tabela
+.table td.acoes {
+  vertical-align: middle; // Centraliza verticalmente na linha da tabela
+  white-space: nowrap;    // Impede que os ícones pulem para a linha de baixo
+  width: 1px;            // Força a coluna a ser a menor possível (ajustada ao conteúdo)
+  padding-top: 0;        // Remove paddings que podem estar causando desalinhamento
+  padding-bottom: 0;
+
+  .btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    justify-content: center; // Centraliza os ícones dentro da célula
+    padding: 8px 0;         // Ajuste fino da altura
+  }
+}
+
+
+.acoes i {
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+  display: inline-block;
+  line-height: 1;
+  gap: 10px;
+
+  &:hover {
+    color: $cor-logoscpp;
+  }
+}
+}

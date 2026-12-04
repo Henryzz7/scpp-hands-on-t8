@@ -1,0 +1,76 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    @if (carregando) {
+      <article class="card card-feedback">
+        <p>Carregando dados do usuário...</p>
+      </article>
+    } @else if (erro) {
+      <article class="card card-feedback">
+        <p>{{ erro }}</p>
+        <button class="btn btn-cinza" routerLink="/painel/gestor/usuarios">Voltar ao gerenciamento</button>
+      </article>
+    } @else if (!usuario) {
+      <article class="card card-feedback">
+        <p>Usuário não encontrado.</p>
+        <button class="btn btn-cinza" routerLink="/painel/gestor/usuarios">Voltar ao gerenciamento</button>
+      </article>
+    } @else {
+      <header class="cabecalho">
+        <div class="titulo">
+          <h2>Detalhes do Usuário</h2>
+          <span class="badge-status" [ngClass]="getStatusClass(usuario.status || usuario.statusUsuario)">
+            {{ getStatusLabel(usuario.status || usuario.statusUsuario) }}
+          </span>
+        </div>
+
+        <div class="acoes-topo">
+          <button class="btn btn-cinza" type="button" routerLink="/painel/gestor/usuarios">
+            Voltar ao gerenciamento
+          </button>
+        </div>
+      </header>
+
+      <article class="card">
+        <div class="card-header">
+          <h3 class="nome">{{ usuario.nome || usuario.nomeUsuario || 'Nome não informado' }}</h3>
+          <span class="tag-perfil" [ngClass]="getStatusClass(usuario.status || usuario.statusUsuario)">
+            {{ getPerfilStatusLabel(usuario) }}
+          </span>
+        </div>
+
+        <div class="grid-info">
+          <div class="linha-info">
+            <span class="rotulo">Nome completo:</span>
+            <span class="valor">{{ usuario.nome || usuario.nomeUsuario || '-' }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">E-mail:</span>
+            <span class="valor">{{ usuario.email || usuario.emailUsuario || '-' }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">CPF:</span>
+            <span class="valor">{{ getCpf(usuario) }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Curso:</span>
+            <span class="valor">{{ getCurso(usuario) }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Titulação:</span>
+            <span class="valor">{{ getTitulacao(usuario) }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Data de nascimento:</span>
+            <span class="valor">{{ formatarDataPtBr(usuario.dataNascimento || usuario.dataNascimentoUsuario) }}</span>
+          </div>
+        </div>
+      </article>
+    }
+  </main>
+</div>

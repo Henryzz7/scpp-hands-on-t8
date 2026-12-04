@@ -1,0 +1,92 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="topo-cabecalho">
+      <h2>Meu Perfil</h2>
+
+      <div class="btn-container">
+        <button
+          class="btn-logout"
+          type="button"
+          (click)="logout()"
+        >
+          <span class="material-icons-outlined">logout</span>
+          Sair
+        </button>
+
+        <button
+          class="btn-editar-perfil"
+          type="button"
+          routerLink="/painel/coordenador/editar-perfil"
+        >
+          <span class="material-icons-outlined">edit</span>
+          Editar Perfil
+        </button>
+      </div>
+    </header>
+
+    <hr class="linha" />
+
+    <section class="grid-topo">
+      <article class="bloco">
+        <header class="bloco-cabecalho">Informações Pessoais</header>
+        <div class="bloco-corpo">
+          <div class="linha-info">
+            <span class="rotulo">Nome Completo:</span>
+            <span class="valor">{{ usuario().nome || "-" }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">ID Público:</span>
+            <span class="valor valor-id">
+              {{ usuario().idPublico || "-" }}
+              @if (usuario().idPublico) {
+                <button
+                  type="button"
+                  class="btn-copiar"
+                  (click)="copiarIdPublico()"
+                >
+                  {{ copiado ? "Copiado!" : "Copiar" }}
+                </button>
+              }
+            </span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">E-mail:</span>
+            <span class="valor">{{ usuario().email || "-" }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Telefone:</span>
+            <span class="valor">{{ telefone || "-" }}</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bloco">
+        <header class="bloco-cabecalho">Informações Institucionais</header>
+        <div class="bloco-corpo">
+          <div class="linha-info">
+            <span class="rotulo">Perfil:</span>
+            <span class="valor">Coordenador</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Titulação:</span>
+            <span class="valor">{{ titulacaoMaxima || "-" }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Centro de Lotação:</span>
+            <span class="valor">{{ centroLotacao || "-" }}</span>
+          </div>
+          <div class="linha-info">
+            <span class="rotulo">Regime de Trabalho:</span>
+            <span class="valor">{{ regimeTrabalho || "-" }}</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>

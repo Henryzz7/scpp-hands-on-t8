@@ -1,0 +1,31 @@
+<div class="modal-header">
+  <h5 class="modal-title">{{ titulo }}</h5>
+</div>
+
+<div class="modal-body">
+  @if (mensagem) {
+    <p class="mb-2">{{ mensagem }}</p>
+  }
+
+  <textarea
+    class="form-control motivo-textarea"
+    [(ngModel)]="motivo"
+    [placeholder]="placeholder"
+    rows="4"></textarea>
+
+  @if (obrigatorio) {
+    <small class="text-muted">Campo obrigatório.</small>
+  }
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="cancelar()">{{ cancelarLabel }}</button>
+  <button
+    type="button"
+    class="btn btn-danger"
+    [disabled]="obrigatorio && !motivo.trim()"
+    (click)="confirmar()">
+    {{ confirmarLabel }}
+  </button>
+</div>
+

@@ -1,0 +1,52 @@
+@use 'mixins' as *;
+@use 'variaveis' as *;
+
+
+.btn-editar-perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: $cor-azul;
+    color: $cor-branco;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(32, 92, 204, 0.22);
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    .material-icons-outlined {
+        font-size: 18px;
+    }
+}
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: $cor-vermelho;
+    color: $cor-branco;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(32, 92, 204, 0.22);
+
+    &:active {
+        transform: translateY(1px);
+    }
+
+    .material-icons-outlined {
+        font-size: 18px;
+    }
+}
+
+.btn-container{
+    display: flex;
+    gap: 1em;
+}

@@ -1,0 +1,714 @@
+﻿<div class="parent">
+	@if (isMobile()) {
+	<app-menu-mobile></app-menu-mobile>
+	} @else {
+	<app-sidebar class="side"></app-sidebar>
+	}
+
+	<main class="content-area main">
+		@if (projetoSubmetido) {
+		<div class="sucesso-container fade-in">
+			<div class="card text-center" style="max-width: 700px; margin: 50px auto; padding: 50px">
+				<div style="display: flex; justify-content: center; margin-bottom: 20px">
+					<img src="/SCPP - AZUL[COMNOME].png" alt="Logo SCPP" height="70px" />
+				</div>
+
+				<h2 style="color: #002ea4; font-weight: 700; margin-bottom: 20px">
+					Projeto Submetido
+				</h2>
+
+				<p style="font-size: 1.1rem; color: #333">
+					O projeto "<strong>{{ projetoForm.get("titulo")?.value }}</strong>" foi enviado para análise.
+				</p>
+
+				<p style="color: #666; margin-top: 10px; margin-bottom: 40px">
+					Você receberá uma notificação quando houver uma atualização.
+				</p>
+
+				<button class="btn btn-azul no-border color-branco" routerLink="/painel/coordenador/meus-projetos"
+					style="width: 100%; justify-content: center; padding: 15px">
+					Voltar para meus projetos
+				</button>
+			</div>
+		</div>
+		} @else {
+		<h1 class="titulo-page">Criar Novo Projeto</h1>
+
+		<div class="stepper">
+			<button type="button" class="step-box" [class.preenchido]="etapaAtual >= 1" [class.ativo]="etapaAtual === 1"
+				[disabled]="loading.ativo()" (click)="irParaEtapa(1)" aria-label="Ir para etapa 1"></button>
+			<button type="button" class="step-box" [class.preenchido]="etapaAtual >= 2" [class.ativo]="etapaAtual === 2"
+				[disabled]="loading.ativo()" (click)="irParaEtapa(2)" aria-label="Ir para etapa 2"></button>
+			<button type="button" class="step-box" [class.preenchido]="etapaAtual >= 3" [class.ativo]="etapaAtual === 3"
+				[disabled]="loading.ativo()" (click)="irParaEtapa(3)" aria-label="Ir para etapa 3"></button>
+			<button type="button" class="step-box" [class.preenchido]="etapaAtual >= 4" [class.ativo]="etapaAtual === 4"
+				[disabled]="loading.ativo()" (click)="irParaEtapa(4)" aria-label="Ir para etapa 4"></button>
+			<button type="button" class="step-box" [class.preenchido]="etapaAtual >= 5" [class.ativo]="etapaAtual === 5"
+				[disabled]="loading.ativo()" (click)="irParaEtapa(5)" aria-label="Ir para etapa 5"></button>
+			<button type="button" class="step-box" [class.preenchido]="etapaAtual >= 6" [class.ativo]="etapaAtual === 6"
+				[disabled]="loading.ativo()" (click)="irParaEtapa(6)" aria-label="Ir para etapa 6"></button>
+		</div>
+
+		@switch (etapaAtual) {
+		@case (1) {
+		<h3 class="etapa-titulo">Etapa 1 de 6: Qual o tipo de projeto?</h3>
+		}
+		@case (2) {
+		<h3 class="etapa-titulo">Etapa 2 de 6: Possui Financiamento?</h3>
+		}
+		@case (3) {
+		<h3 class="etapa-titulo">Etapa 3 de 6: Informações Gerais</h3>
+		}
+		@case (4) {
+		<h3 class="etapa-titulo">Etapa 4 de 6: Detalhes do Projeto</h3>
+		}
+		@case (5) {
+		<h3 class="etapa-titulo">Etapa 5 de 6: Equipe de Trabalho</h3>
+		}
+		@case (6) {
+		<h3 class="etapa-titulo">Etapa 6 de 6: Vínculo com ODS</h3>
+		}
+		@case (7) {
+		<h3 class="etapa-titulo" style="font-size: 2rem">
+			Revisão e Submissão
+		</h3>
+		<p style="color: #666; margin-bottom: 20px">
+			Por favor, revise todas as informações do seu projeto. Se precisar
+			corrigir algo, use os botões "Editar" em cada seção.
+		</p>
+		}
+		}
+
+		<p class="text-muted mb-3">
+			<span class="text-danger">*</span> Campos obrigatórios.
+		</p>
+
+		<form [formGroup]="projetoForm" class="card form-card">
+			@switch (etapaAtual) {
+			@case (1) {
+			<div class="fade-in">
+				<p class="text-muted mb-2">
+					<span class="text-danger">*</span> Selecione uma opção.
+				</p>
+				<label class="radio-card">
+					<input type="radio" formControlName="tipoProjeto" value="institucional" />
+					Projeto de Pesquisa
+				</label>
+				<label class="radio-card">
+					<input type="radio" formControlName="tipoProjeto" value="pos_graduacao" />
+					Projeto de Pós-Graduação
+				</label>
+			</div>
+			}
+
+			@case (2) {
+			<div class="fade-in">
+				<p class="text-muted mb-2">
+					<span class="text-danger">*</span> Selecione uma opção.
+				</p>
+				<label class="radio-card">
+					<input type="radio" formControlName="possuiFinanciamento" value="sim" />
+					Sim, possui financiamento
+				</label>
+				<label class="radio-card">
+					<input type="radio" formControlName="possuiFinanciamento" value="nao" />
+					Não, sem financiamento
+				</label>
+			</div>
+			}
+
+			@case (3) {
+			<div class="fade-in">
+				<div class="form-group">
+					<label>Título do Projeto <span class="text-danger">*</span></label>
+					<input type="text" formControlName="titulo" class="input-full" />
+				</div>
+				<div class="form-group">
+					<label>Data de Início <span class="text-danger">*</span></label>
+					<input type="date" formControlName="dataInicio" class="input-full" />
+				</div>
+
+				<div class="form-group">
+					<label>Data de Fim <span class="text-danger">*</span></label>
+					<input type="date" formControlName="dataFim" class="input-full" />
+
+					@if (projetoForm.hasError("dateRangeInvalid")) {
+					<small class="text-danger">
+						A data de término não pode ser anterior à data de início.
+					</small>
+					}
+				</div>
+
+				@if (temFinanciamento) {
+				<div class="bloco-destaque">
+					<div class="form-group">
+						<label>Agência Financiadora</label><input type="text" formControlName="agenciaFomento"
+							class="input-full" />
+					</div>
+					<div class="form-group">
+						<label>Valor do Fomento</label>
+						<input type="text" formControlName="valorFomento" class="input-full" currencyMask
+							[options]="{ prefix: 'R$ ', thousands: '.', decimal: ',', align: 'left' }"
+							placeholder="R$ 0,00" />
+					</div>
+				</div>
+				}
+
+				@if (consultarPpg) {
+				<div class="form-group">
+					<label>Programa de Pós-Graduação
+						<span class="text-danger">*</span></label>
+					<select formControlName="programaPos" class="input-full">
+						<!--  -->
+						<option value="">
+							Selecione um programa de pós-graduação
+						</option>
+						@for (item of programasPos; track $index) {
+						<option [value]="item.nome">
+							{{ item.nome }}
+						</option>
+						}
+					</select>
+				</div>
+				}
+
+				<div class="form-group">
+					<label>Centro de Lotação <span class="text-danger">*</span></label>
+					<select formControlName="centroLotacao" class="input-full">
+						<!--  -->
+						<option value="">Selecione um centro de lotação</option>
+						@for (item of centros; track $index) {
+						<option [value]="item.nome">
+							{{ item.nome }}
+						</option>
+						}
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label>Envolve princípios éticos?</label>
+					<div style="margin-top: 5px">
+						<label class="radio-inline"><input type="radio" formControlName="envolveEtica" value="sim" />
+							Sim</label>
+						<label class="radio-inline"><input type="radio" formControlName="envolveEtica" value="nao" />
+							Não</label>
+					</div>
+				</div>
+
+				@if (envolveEtica == "sim") {
+				<div class="form-group">
+					<label>Comprovante do comitê ético**</label>
+
+				@if (arquivoComite) {
+				<div class="arquivo-salvo-card">
+					<div class="arquivo-info">
+					<span class="material-icons-outlined icone-arquivo">description</span>
+
+					<div class="arquivo-textos">
+						<p class="arquivo-label">Arquivo já anexado</p>
+						<a
+						class="arquivo-link"
+						[href]="arquivoComite.url"
+						target="_blank"
+						rel="noopener noreferrer"
+						>
+						Visualizar documento
+						</a>
+					</div>
+					</div>
+
+					<button
+					type="button"
+					class="btn-remover-arquivo"
+					(click)="removerArquivoComite()"
+					title="Excluir arquivo"
+					>
+					<span class="material-icons-outlined">close</span>
+					</button>
+				</div>
+				} @else {
+				<div class="file-input-wrapper">
+					<input
+					type="file"
+					(change)="pegarArquivo($event, 'arquivoComite')"
+					accept=".pdf"
+					/>
+				</div>
+				}
+			</div>
+			}
+					<div class="form-group">
+ 					 <label>Anexos Adicionais</label>
+
+					@if (arquivoAnexoExtra) {
+						<div class="arquivo-salvo-card">
+						<div class="arquivo-info">
+							<span class="material-icons-outlined icone-arquivo">description</span>
+
+							<div class="arquivo-textos">
+							<p class="arquivo-label">Arquivo já anexado</p>
+							<a
+								class="arquivo-link"
+								[href]="arquivoAnexoExtra.url"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Visualizar documento
+							</a>
+							</div>
+						</div>
+
+						<button
+							type="button"
+							class="btn-remover-arquivo"
+							(click)="removerArquivoAnexoExtra()"
+							title="Excluir arquivo"
+						>
+							<span class="material-icons-outlined">close</span>
+						</button>
+						</div>
+					} @else {
+						<div class="file-input-wrapper">
+						<input
+							type="file"
+							(change)="pegarArquivo($event, 'anexosExtras', true)"
+							accept=".pdf"
+						/>
+						</div>
+					}
+					</div>
+						</div>
+					}
+
+			@case (4) {
+			<div class="fade-in">
+				@if (temFinanciamento) {
+				<div class="form-group">
+					<label>Palavras-Chave (Palavras que relacionadas a proposta do projeto)</label>
+					<input type="text" formControlName="palavrasChave" class="input-full"
+						placeholder="Separe por vírgulas..." />
+				</div>
+
+				<div class="form-group">
+					<label>Resumo <span class="text-danger">*</span></label>
+					<textarea formControlName="resumo" rows="6" class="input-full"></textarea>
+				</div>
+
+				<div class="form-group">
+				<label>Documento Agência de Fomento</label>
+
+				@if (arquivoAgenciaFomento) {
+					<div class="arquivo-salvo-card">
+					<div class="arquivo-info">
+						<span class="material-icons-outlined icone-arquivo">description</span>
+
+						<div class="arquivo-textos">
+						<p class="arquivo-label">Arquivo já anexado</p>
+						<a
+							class="arquivo-link"
+							[href]="arquivoAgenciaFomento.url"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Visualizar documento
+						</a>
+						</div>
+					</div>
+
+					<button
+						type="button"
+						class="btn-remover-arquivo"
+						(click)="removerArquivoAgenciaFomento()"
+						title="Excluir arquivo"
+					>
+						<span class="material-icons-outlined">close</span>
+					</button>
+					</div>
+				} @else {
+					<div class="file-input-wrapper">
+					<input
+						type="file"
+						(change)="pegarArquivo($event, 'arquivoAgenciaFomento')"
+						accept=".pdf"
+					/>
+					</div>
+				}
+				</div>
+				} @else {
+				<div class="form-group">
+					<label>Resumo <span class="text-danger">*</span></label>
+					<textarea formControlName="resumo" rows="5" class="input-full"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Palavras-chave</label><input type="text" formControlName="palavrasChave" class="input-full"
+						placeholder="Separe por vírgulas..." />
+				</div>
+				<div class="form-group">
+					<label>Introdução</label><textarea formControlName="introducao" rows="5"
+						class="input-full"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Objetivos</label><textarea formControlName="objetivos" rows="5"
+						class="input-full"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Metodologia</label><textarea formControlName="metodologia" rows="5"
+						class="input-full"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Resultados</label><textarea formControlName="resultados" rows="5"
+						class="input-full"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Parcerias</label><textarea formControlName="parcerias" rows="5"
+						class="input-full"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Referências</label><textarea formControlName="referencias" rows="5"
+						class="input-full"></textarea>
+				</div>
+				}
+			</div>
+			}
+
+			@case (5) {
+			<div class="fade-in">
+				<p style="margin-bottom: 20px">
+					Adicione os alunos que participarão do projeto.
+				</p>
+
+				@if (isMobile()) {
+				<div class="membros-mobile" formArrayName="membros">
+					@for (m of membros.controls; track $index; let i = $index) {
+					<div class="membro-card-mobile" [formGroupName]="i">
+						<div class="membro-card-header">
+							<h4>Membro {{ i + 1 }}</h4>
+							<button type="button" class="btn-remover btn-remover-mobile" (click)="removerMembro(i)">
+								Remover
+							</button>
+						</div>
+
+						<div class="form-group">
+							<label>Buscar membro por</label>
+							<select formControlName="tipoBusca" class="input-full" (change)="
+                            membros.at(i).patchValue(
+                              {
+                                idPublicoBusca: '',
+                                cpfBusca: '',
+                                usuarioId: null,
+                                nome: '',
+                              },
+                              { emitEvent: false }
+                            )
+                          ">
+								<option value="idPublico">UUID</option>
+								<option value="cpf">CPF</option>
+							</select>
+						</div>
+
+						@if (m.get("tipoBusca")?.value === "idPublico") {
+						<div class="form-group">
+							<label>UUID do membro
+								<span class="text-danger">*</span></label>
+							<input placeholder="Cole o UUID aqui" formControlName="idPublicoBusca" class="input-full"
+								(change)="
+                              buscarIdPublico($any($event.target).value, i)
+                            " />
+						</div>
+						}
+
+						@if (m.get("tipoBusca")?.value === "cpf") {
+						<div class="form-group">
+							<label>CPF do membro</label>
+							<input placeholder="Informe o CPF (apenas números)" formControlName="cpfBusca"
+								class="input-full" (change)="
+                              buscarPorCpf($any($event.target).value, i)
+                            " />
+						</div>
+						}
+
+						<div class="form-group">
+							<label>Nome do membro</label>
+							<input formControlName="nome" class="input-full" style="background-color: #f0f0f0"
+								placeholder="Aguardando ID..." />
+						</div>
+
+						<div class="form-group">
+							<label>Perfil <span class="text-danger">*</span></label>
+							<select formControlName="perfil" class="input-full">
+								<option value="VOLUNTARIO">Voluntário</option>
+								<option value="MONITOR">Monitor</option>
+								<option value="BOLSISTA">Bolsista</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label>Carga horária semanal (h)
+								<span class="text-danger">*</span></label>
+							<input type="number" formControlName="cargaHorariaSemanal" class="input-full" min="0" />
+						</div>
+
+						<div class="form-group">
+							<label>Valor da bolsa</label>
+							<input type="number" formControlName="valorBolsa" class="input-full" min="0" />
+						</div>
+					</div>
+					} @empty {
+					<p class="membros-vazio-mobile">
+						Nenhum membro adicionado.
+					</p>
+					}
+				</div>
+				} @else {
+				<div class="tabela-container table-responsive">
+					<table class="table table-hover align-middle mb-0">
+						<thead class="table-light">
+							<tr>
+								<th>Buscar via</th>
+								<th>
+									Identificador do membro
+									<span class="text-danger">*</span>
+								</th>
+								<th>Nome do membro</th>
+								<th>Perfil <span class="text-danger">*</span></th>
+								<th>
+									Carga semanal (h) <span class="text-danger">*</span>
+								</th>
+								<th>Valor da bolsa</th>
+								<th>Ação</th>
+							</tr>
+						</thead>
+						<tbody formArrayName="membros">
+							@for (
+							m of membros.controls;
+							track $index;
+							let i = $index
+							) {
+							<tr [formGroupName]="i">
+								<td>
+									<select formControlName="tipoBusca" class="input-full tabela-input" (change)="
+                                membros.at(i).patchValue(
+                                  {
+                                    idPublicoBusca: '',
+                                    cpfBusca: '',
+                                    usuarioId: null,
+                                    nome: '',
+                                  },
+                                  { emitEvent: false }
+                                )
+                              ">
+										<option value="idPublico">UID</option>
+										<option value="cpf">CPF</option>
+									</select>
+								</td>
+
+								<td>
+									<input *ngIf="m.get('tipoBusca')?.value === 'idPublico'"
+										placeholder="Cole o UUID aqui" formControlName="idPublicoBusca"
+										class="input-full tabela-input" (change)="
+                                buscarIdPublico($any($event.target).value, i)
+                              " />
+									<input *ngIf="m.get('tipoBusca')?.value === 'cpf'" placeholder="Cole o CPF aqui"
+										formControlName="cpfBusca" class="input-full tabela-input" (change)="
+                                buscarPorCpf($any($event.target).value, i)
+                              " />
+								</td>
+
+								<td>
+									<input formControlName="nome" class="input-full tabela-input"
+										style="background-color: #f0f0f0" placeholder="Aguardando ID..." />
+								</td>
+
+								<td>
+									<select formControlName="perfil" class="input-full tabela-input">
+										<option value="VOLUNTARIO">Voluntário</option>
+										<option value="MONITOR">Monitor</option>
+										<option value="BOLSISTA">Bolsista</option>
+									</select>
+								</td>
+
+								<td>
+									<input type="number" formControlName="cargaHorariaSemanal"
+										class="input-full tabela-input" min="0" />
+								</td>
+
+								<td>
+									<input type="number" formControlName="valorBolsa" class="input-full tabela-input"
+										min="0" />
+								</td>
+
+								<td>
+									<button type="button" class="btn-remover" (click)="removerMembro(i)">
+										Remover
+									</button>
+								</td>
+							</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+				}
+
+				<button type="button" class="btn-outline" (click)="adicionarMembro()">
+					<span class="material-icons-outlined">add_circle_outline</span>
+					Adicionar Membro
+				</button>
+			</div>
+			}
+
+			@case (6) {
+			<div class="fade-in">
+				<p style="margin-bottom: 20px">
+					Selecione pelo menos um dos Objetivos de Desenvolvimento
+					Sustentável da ONU.
+				</p>
+				<p class="text-muted mb-2">
+					<span class="text-danger">*</span> Selecione ao menos 1 ODS.
+				</p>
+				<p class="small-text">
+					Objetivos selecionados: {{ odsSelecionados.length }} de 17.
+				</p>
+
+				<div class="grade-ods">
+					@for (ods of listaODS; track ods.id) {
+					<div class="cartao-ods" [class.selecionado]="isOdsSelected(ods.id)"
+						[style.background-color]="ods.cor" [attr.title]="ods.nome" (click)="toggleODS(ods.id)">
+						<div class="ods-conteudo">
+							<span class="ods-numero">{{ ods.id }}</span>
+							<span class="ods-nome">{{ ods.nome }}</span>
+						</div>
+
+						@if (isOdsSelected(ods.id)) {
+						<div class="ods-check">
+							<span class="material-icons-outlined">check_circle</span>
+						</div>
+						}
+					</div>
+					}
+				</div>
+			</div>
+			}
+
+			@case (7) {
+			<div class="fade-in">
+				<div class="bloco-revisao">
+					<div class="revisao-header">
+						<h4>Informações Gerais</h4>
+						<button type="button" class="btn-editar" (click)="irParaEtapa(3)">
+							Editar
+						</button>
+					</div>
+					<div class="revisao-item">
+						<strong>Título:</strong>
+						{{ projetoForm.get("titulo")?.value || "Não informado" }}
+					</div>
+					<div class="revisao-item">
+						<strong>Tipo:</strong>
+						{{ projetoForm.get("tipoProjeto")?.value }}
+					</div>
+					<div class="revisao-item">
+						<strong>Financiamento:</strong>
+						{{ projetoForm.get("possuiFinanciamento")?.value }}
+					</div>
+				</div>
+
+				<div class="bloco-revisao">
+					<div class="revisao-header">
+						<h4>Detalhes do Projeto</h4>
+						<button type="button" class="btn-editar" (click)="irParaEtapa(4)">
+							Editar
+						</button>
+					</div>
+					<div class="revisao-item">
+						<strong>Resumo:</strong> <br />
+						{{ projetoForm.get("resumo")?.value || "Não preenchido" }}
+					</div>
+				</div>
+
+				<div class="bloco-revisao">
+					<div class="revisao-header">
+						<h4>Equipe de Trabalho</h4>
+						<button type="button" class="btn-editar" (click)="irParaEtapa(5)">
+							Editar
+						</button>
+					</div>
+					@for (m of membros.controls; track $index) {
+					<div class="revisao-item">
+						- {{ m.get("nome")?.value || "Membro sem nome" }} ({{
+						m.get("perfil")?.value
+						}}) | {{ m.get("cargaHorariaSemanal")?.value }}h/sem
+					</div>
+					} @empty {
+					<div style="color: #888">Nenhum membro adicionado.</div>
+					}
+				</div>
+
+				<div class="bloco-revisao destaque-borda">
+					<div class="revisao-header">
+						<h4>Vínculo com ODS</h4>
+						<button type="button" class="btn-editar" (click)="irParaEtapa(6)">
+							Editar
+						</button>
+					</div>
+					<div class="lista-tags-ods">
+						@for (ods of nomesODSSelecionados; track ods.id) {
+						<div class="tag-ods" [style.background-color]="ods.cor">
+							{{ ods.id }}. {{ ods.nome }}
+						</div>
+						} @empty {
+						<div style="color: #888">Nenhum ODS selecionado.</div>
+						}
+					</div>
+				</div>
+
+				<div class="form-group" style="display: flex; gap: 1em">
+					<input type="checkbox" formControlName="incluiPcd" name="incluiPcd" id="incluiPcd"
+						style="width: 20px" />
+					<span>Inclui PCD</span>
+				</div>
+			</div>
+			}
+			}
+
+			<div class="rodape-botoes">
+				<div class="grupo-esquerda">
+					@if (etapaAtual > 1) {
+					<button type="button" class="btn-voltar" [disabled]="loading.ativo()" (click)="etapaAnterior()">
+						<span class="material-icons-outlined">west</span>
+						{{ isMobile() ? "Anterior" : "Etapa anterior" }}
+					</button>
+					}
+				</div>
+
+				<div class="grupo-centro">
+					<button type="button" class="btn-outline btn-rascunho" [disabled]="loading.ativo()"
+						(click)="salvarRascunho()">
+						<span class="material-icons-outlined">save</span>
+						{{ isMobile() ? "Rascunho" : "Salvar rascunho" }}
+					</button>
+				</div>
+
+				<div class="grupo-direita">
+					<button type="button" class="btn-avancar" [disabled]="loading.ativo()"
+						(click)="etapaAtual === 7 ? finalizar() : proximaEtapa()">
+						{{
+						etapaAtual === 7
+						? isMobile()
+						? "Submeter"
+						: "Confirmar e Submeter Projeto"
+						: isMobile()
+						? "Próxima"
+						: "Próxima Etapa"
+						}}
+						@if (etapaAtual !== 7) {
+						<span class="material-icons-outlined">east</span>
+						} @else {
+						<span class="material-icons-outlined">check_circle</span>
+						}
+					</button>
+				</div>
+			</div>
+		</form>
+		}
+	</main>
+</div>

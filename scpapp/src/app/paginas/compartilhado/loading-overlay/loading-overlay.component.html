@@ -1,0 +1,14 @@
+@if (loading.ativo()) {
+  <div class="loading-overlay" aria-live="polite" aria-busy="true">
+    <div class="loading-card">
+      <div class="loading-orbit" aria-hidden="true">
+        <span class="ring ring-a"></span>
+        <span class="ring ring-b"></span>
+        <span class="ring ring-c"></span>
+        <span class="core"></span>
+      </div>
+      <h3>{{ loading.mensagemAtual() }}</h3>
+      <p>Isso pode levar alguns segundos.</p>
+    </div>
+  </div>
+}

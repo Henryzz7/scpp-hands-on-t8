@@ -1,0 +1,93 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+ <main class="content-area main">
+  <header class="top-header">
+    <h2>{{ saudacao() }}, <span class="name-user">{{ nomeUsuario() }}</span>!</h2>
+    <p class="subtitle">Bem-vindo(a) ao Sistema de Controle de Projetos da PROPEG!</p>
+    <hr class="linha">
+  </header>
+
+    <div class="cards-container">
+
+
+        <div class="card">
+          <div class="card-content">
+            <h3>Seus projetos</h3>
+            <div class="status-box">
+              <p><strong>{{ qtdEmAndamento() }}</strong> em andamento.</p>
+              <p><strong>{{ qtdAguardandoCentro() }}</strong> aguardando avaliação do centro.</p>
+              <p><strong>{{ qtdAguardandoGestor() }}</strong> aguardando avaliação do gestor.</p>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-azul" routerLink="/painel/coordenador/meus-projetos">
+              <span class="material-icons-outlined">trending_flat</span>
+              Ver meus projetos
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-content">
+            <h3>Cadastrar Projeto</h3>
+            <div class="status-box">
+              <p>Inicie o cadastro de uma nova proposta de projeto.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-verde" [routerLink]="['/painel/coordenador/cadastrar-projeto']" [queryParams]="{ novo: true }">
+              <span class="material-icons-outlined">add_circle_outline</span>
+              Iniciar cadastro
+            </button>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div class="card">
+          <div class="card-content">
+            <h3>Prosseguir com Rascunho</h3>
+            <div class="status-box">
+              @if (ultimoRascunho()) {
+                <p>Vamos prosseguir a criação do projeto:</p>
+                <p class="titulo-rascunho">
+                  <strong>{{ ultimoRascunho().titulo || 'Projeto sem título' }}</strong>
+                </p>
+              } @else {
+                <p>Você não possui nenhum rascunho pendente no momento.</p>
+              }
+            </div>
+          </div>
+
+          <div class="card-actions">
+            @if (ultimoRascunho()) {
+              <button class="btn btn-amarelo"
+              [routerLink]="['/painel/coordenador/cadastrar-projeto']"
+              [queryParams]="{ rascunho: ultimoRascunho().id }">
+              <span class="material-icons-outlined">edit</span>
+              Continuar cadastro
+            </button>
+          } @else {
+            <button class="btn btn-amarelo btn-desabilitado" disabled>
+              <span class="material-icons-outlined">edit_off</span>
+              Sem rascunhos
+            </button>
+          }
+        </div>
+     
+
+    </div>
+    </div>
+  </main>
+</div>

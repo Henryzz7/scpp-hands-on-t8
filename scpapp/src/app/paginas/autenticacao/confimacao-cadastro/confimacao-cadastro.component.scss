@@ -1,0 +1,58 @@
+#sucesso-box {
+    width: 100%;
+    max-width: 450px; 
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;  
+}
+
+.parabens{
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+   
+}
+
+.logo-confirmacao {
+    height: 70px;
+}
+
+.btn-voltar {
+    text-decoration: none;
+    font-size: 24px;
+    color: #333; 
+    font-weight: bold;
+}
+
+.conteudo-mensagem {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    margin-top: 40px;
+    gap: 50px;
+    
+}
+
+.conteudo-mensagem p{
+    font-size: large;
+}
+
+
+h2 {
+    color: #0033cc;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5; 
+    margin-bottom: 20px;
+}
+

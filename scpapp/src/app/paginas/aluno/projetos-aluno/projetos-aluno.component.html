@@ -1,0 +1,77 @@
+<div class="parent">
+
+  @if (isMobile()){
+    <app-menu-mobile ></app-menu-mobile>
+  }@else{
+    <app-sidebar class="side"> </app-sidebar>
+  }
+
+  <div class=" main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Meus projetos</h2>
+      </div>
+      <h3 class="subtitulo">Abaixo estão os projetos nos quais você está vinculado como membro da equipe.</h3>
+      <hr class="linha">
+    </header>
+
+      <div class="table-responsive">
+        <table class="table table-hover ">
+          <thead class="table-light">
+            <tr class="table">
+              <th >Título do Projeto</th>
+              <th >Coordenador</th>
+              <th >Minha carga horária(semanal)</th>
+              <th >Status do projeto</th>
+              <th >Ações</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (projeto of projetosAluno; track projeto) {
+            <tr>
+              <td>{{projeto.titulo}}</td>
+              <td>{{projeto.coordenador}}</td>
+              <td>{{projeto.cargaHoraria}}</td>
+              <td>
+                <span class="badge-status"
+                  [ngClass]="{
+                   amarelo:
+                      projeto.status === 'EM_ANDAMENTO' ||
+                      projeto.status === 'AGUARDANDO_VALIDACAO_CONSELHO' ||
+                      projeto.status === 'AGUARDANDO_VALIDACAO' ||
+                      projeto.status === 'AGUARDANDO_APROVACAO',
+                   verde:
+                      projeto.status === 'APROVADO' ||
+                      projeto.status === 'VALIDADO_CONSELHO' ||
+                      projeto.status === 'CONCLUIDO',
+                   vermelho:
+                      projeto.status === 'REPROVADO' ||
+                      projeto.status === 'REPROVADO_CONSELHO' ||
+                      projeto.status === 'CANCELADO',
+                    }"
+                >
+                {{projeto.status}}
+                </span>
+              </td>
+
+              <td class="acoes" >
+                <div class="btn-wrapper" (click)="verDetalhes(projeto)">
+
+                  <i class="bi bi-eye"></i>
+                </div>
+              </td>
+            </tr>
+            }@empty {
+              <tr>
+                <td  class="empytytd" colspan="5" >Nenhum projeto em andamento encontrado.</td>
+              </tr>
+            }
+          </tbody>
+
+        </table>
+
+      </div>
+  </div>
+
+</div>

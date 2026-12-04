@@ -1,0 +1,152 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Histórico de Projetos</h2>
+      </div>
+      <h3 class="subtitulo">
+        Consulte todos os projetos já submetidos na plataforma.
+      </h3>
+      <hr class="linha" />
+    </header>
+
+    <div class="historico-wrapper">
+      <section class="filters-card">
+        <input
+          #termoInput
+          type="text"
+          placeholder="Pesquisar por título..."
+          class="filter-input"
+          (keyup.enter)="
+            filtrar(
+              termoInput.value,
+              statusSelect.value,
+              anoSelect.value,
+              outros.value
+            )
+          "
+        />
+
+        <select class="filter-select" #statusSelect>
+          <option value="TODOS">Todos os status...</option>
+          <option value="AGUARDANDO_VALIDACAO_CONSELHO">
+            Aguardando avaliação do centro
+          </option>
+          <option value="VALIDADO_CONSELHO">Aprovado pelo centro</option>
+          <option value="REPROVADO_CONSELHO">Reprovado pelo centro</option>
+          <option value="AGUARDANDO_VALIDACAO">
+            Aguardando avaliação do gestor
+          </option>
+          <option value="APROVADO">Aprovado</option>
+          <option value="REPROVADO">Reprovado</option>
+          <option value="EM_ANDAMENTO">Em andamento</option>
+          <option value="CONCLUIDO">Concluído</option>
+          <option value="CANCELADO">Cancelado</option>
+          <option value="AGUARDANDO_APROVACAO">
+            Aguardando avaliação do centro
+          </option>
+        </select>
+
+        <select class="filter-select" #anoSelect>
+          <option value="TODOS">Todos os anos...</option>
+          @for (ano of anosDisponiveis; track ano) {
+            <option [value]="ano">{{ ano }}</option>
+          }
+        </select>
+
+        <select class="filter-select" #outros>
+          <option value="OUTROS">Outros filtros</option>
+          <option value="PCD">Inclui Pcd</option>
+        </select>
+
+        <button
+          type="button"
+          class="btn btn-azul no-border color-branco btn-filtrar"
+          (click)="
+            filtrar(
+              termoInput.value,
+              statusSelect.value,
+              anoSelect.value,
+              outros.value
+            )
+          "
+        >
+          <i class="bi bi-funnel"></i>
+          <span>Filtrar</span>
+        </button>
+      </section>
+
+      <article class="table-card">
+        @if (erro) {
+          <div class="alert alert-danger mb-0" role="alert">{{ erro }}</div>
+        }
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Título do Projeto</th>
+                <th>Coordenador</th>
+                <th>Data de Início</th>
+                <th>Data de Fim</th>
+                <th>Status</th>
+                <th class="text-center">Ações</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @if (carregando) {
+                <tr>
+                  <td colspan="6" class="text-center py-3">Carregando...</td>
+                </tr>
+              } @else {
+                @for (
+                  projeto of projetosFiltrados;
+                  track projeto.id ?? projeto.titulo
+                ) {
+                  <tr>
+                    <td>{{ projeto.titulo }}</td>
+                    <td>{{ getCoordenadorLabel(projeto.coordenadorId) }}</td>
+                    <td>{{ formatarDataPtBr(projeto.dataInicio) }}</td>
+                    <td>{{ formatarDataPtBr(projeto.dataFim) }}</td>
+                    <td>
+                      <span
+                        class="status-pill"
+                        [ngClass]="getStatusProjetoClasse(projeto.status)"
+                      >
+                        {{ getStatusProjetoLabel(projeto.status) }}
+                      </span>
+                    </td>
+                    <td class="text-center">
+                      <div class="acoes">
+                        <a
+                          class="btn-acao btn-acao-ver"
+                          [routerLink]="['/painel/gestor/detalhes', projeto.id]"
+                          title="Ver detalhes"
+                        >
+                          <i class="bi bi-eye"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6" class="text-center py-3">
+                      Nenhum projeto encontrado.
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>

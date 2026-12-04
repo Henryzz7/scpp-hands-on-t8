@@ -1,0 +1,92 @@
+<div class="parent">
+  @if (isMobile()) {
+  <app-menu-mobile></app-menu-mobile>
+  } @else {
+  <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="content-area main gestor-home">
+    <div>
+      <header>
+        <div class="topo-cabecalho">
+          <h2>{{ saudacao }}, Gestor!</h2>
+        </div>
+        <p class="subtitulo">Bem-vindo(a) ao Sistema de Controle de Projetos da PROPEG!</p>
+        <hr class="linha" />
+      </header>
+
+
+      <section class="cards-container">
+        <article class="card stat-card cadastros">
+          <h1 class="numero amarelo">{{ totalCadastrosPendentes }}</h1>
+          <h3>Novos Cadastros Pendentes</h3>
+          <p>Usuários aguardando sua aprovação para acessar o sistema.</p>
+          <button class="btn btn-amarelo no-border color-branco" routerLink="/painel/gestor/painel">
+            Verificar Cadastros
+          </button>
+        </article>
+
+        <article class="card stat-card avaliacao">
+          <h1 class="numero azul">{{ totalProjetosAvaliacao }}</h1>
+          <h3>Projetos para Avaliação</h3>
+          <p>Projetos submetidos por coordenadores que aguardam sua análise.</p>
+          <button class="btn btn-azul no-border color-branco" routerLink="/painel/gestor/painel">
+            Avaliar Projetos
+          </button>
+        </article>
+
+        <article class="card stat-card encerramento card-encerramento">
+          <h1 class="numero vermelho">{{ totalProjetosEncerramento }}</h1>
+          <h3>Projetos para Encerramento</h3>
+          <p>Projetos com relatório final enviado que aguardam sua análise.</p>
+          <button class="btn btn-vermelho no-border color-branco" routerLink="/painel/gestor/painel">
+            Avaliar Projetos
+          </button>
+        </article>
+      </section>
+    </div>
+
+    <div class="cards-container">
+      <div class="card">
+        <h2>Dashboard</h2>
+        <!-- dashboard -->
+
+        <div>
+          <div>
+            <select #filtro (change)="alternarFiltro(filtro.value)" name="select-centro-programa"
+              id="select-centro-programa">
+              <option value="CENTROS">Centros de Lotação</option>
+              <option value="PROGRAMA">Programas de Pós-Graduação</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="graph-card">
+            <h3>{{tituloBarra}}</h3>
+            <div class="chart-container">
+              <canvas id="canvasCentros"></canvas>
+            </div>
+          </div>
+
+          <div class="graph-card">
+            <h3>Distribuição por Tipo de Projeto</h3>
+            <div class="chart-container">
+              <canvas id="canvasTipos"></canvas>
+            </div>
+          </div>
+
+          <div class="graph-card">
+            <h3>{{tituloBarra}}</h3>
+            <div class="chart-container">
+              <canvas id="canvasPcd"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

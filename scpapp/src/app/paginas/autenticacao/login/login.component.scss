@@ -1,0 +1,294 @@
+.opcoes-box {
+  display: flex;
+  flex-direction: row ;
+  justify-content: space-between;
+
+
+}
+
+
+#login-box{
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    margin-top: 3rem;
+}
+
+
+footer{
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 20px;
+    flex-direction: row;
+    gap: 10px;
+    font-size: 16px;
+    color: #324394;
+}
+
+
+
+#login-box .f-box{
+    margin: 4rem auto 0 auto;
+}
+
+
+
+.logoscpp{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1em;
+}
+
+/* Remover fundo/borda do botão do ícone de visualizar senha */
+.senha-box{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.senha-box button{
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    margin: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: normal;
+}
+
+.senha-box button:focus{
+    outline: none;
+    box-shadow: none;
+}
+
+.senha-box input,
+.senha-box button{
+    font-size: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.senha-box i{
+    background: none;
+    font-size: 1.1rem;
+    color: inherit;
+    display: block;
+    transform: none;
+}
+
+
+//configurações que estavam no scss geral e passei pra ca
+
+.f-box {
+    width: 400px;
+    min-height: 490px;
+    margin: 6em auto auto auto;
+
+    border-radius: 12px;
+
+    padding: 2em;
+    box-shadow: 0px 5px 0px #c0c0c0;
+
+    background-color: white;
+}
+
+#submit-box {
+    display: flex;
+    justify-content: center;
+
+}
+
+#submit-box button {
+    width: 100%;
+    padding: 0.7em;
+    background-color: #324394;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#inputs-box {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 1em;
+}
+
+.alert-erro {
+    margin: 0.75em 0 0.5em 0;
+    padding: 0.75em 1em;
+    border-radius: 8px;
+    border: 1px solid #f1b2b2;
+    background: #fff2f2;
+    color: #8b1e1e;
+    font-size: 0.9rem;
+}
+
+.senha-box {
+    position: relative;
+}
+.senha-box button {
+    position: absolute;;
+
+    top: 15px;
+    right: 5px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    /* background-color: ; */
+}
+
+select,
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 1em;
+    margin: 0.5em 0 1em 0;
+
+    border: none;
+    border-radius: 10px;
+    box-sizing: border-box;
+
+    background-color: #e2e5ec;
+}
+
+option {
+    background-color: white;
+}
+
+label {
+    color: #555;
+}
+
+
+// ---- RESPONSIVIDADE ----
+@media (max-width: 480px) {
+    #login-box {
+        min-height: calc(100vh - 60px);
+    }
+
+    #login-box .f-box {
+        margin: 2rem auto 0 auto;
+    }
+
+    .f-box {
+        width: 90%;
+        min-height: auto;
+        padding: 1.5em;
+        box-shadow: 0px 3px 0px #e0e0e0;
+        margin: 3em auto auto auto;
+    }
+
+    .logoscpp img {
+        height: 50px !important;
+    }
+
+    #inputs-box {
+        gap: 10px;
+        margin-top: 0.8em;
+    }
+
+    select,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+        padding: 0.8em;
+        margin: 0.3em 0 0.8em 0;
+        font-size: 16px;
+    }
+
+
+
+    #submit-box button {
+        padding: 0.6em;
+        font-size: 14px;
+    }
+
+    .senha-box button {
+        width: 25px;
+        height: 25px;
+        top: 12px;
+        right: 8px;
+    }
+
+    .senha-box i {
+        font-size: 1rem;
+    }
+
+    footer{
+         position: fixed;
+         bottom: 0;
+         left: 0;
+        
+
+
+    }
+}
+
+// TABLET
+@media (min-width: 481px) and (max-width: 768px) {
+    #login-box {
+        min-height: calc(100vh - 70px);
+    }
+
+    #login-box .f-box {
+        margin: 3rem auto 0 auto;
+    }
+
+    .f-box {
+        width: 85%;
+        max-width: 450px;
+        padding: 1.8em;
+        box-shadow: 0px 4px 0px #d0d0d0;
+    }
+
+    .logoscpp img {
+        height: 60px !important;
+    }
+
+    #inputs-box {
+        gap: 12px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+        padding: 0.9em;
+        font-size: 16px;
+    }
+
+    .opcoes-box {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    footer {
+        padding-right: 15px;
+        gap: 8px;
+        font-size: 14px;
+    }
+}
+
+// DESKTOP
+@media (min-width: 769px) {
+    .f-box {
+        width: 400px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+        font-size: 1rem;
+    }
+}
+

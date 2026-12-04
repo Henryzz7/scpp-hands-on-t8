@@ -1,0 +1,104 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Gerenciamento de Usuários</h2>
+      </div>
+      <h3 class="subtitulo">Visualize, pesquise e gerencie os usuários cadastrados na plataforma.</h3>
+      <hr class="linha" />
+    </header>
+
+    <div class="users-wrapper">
+      <section class="search-card">
+        <input
+          #termoInput
+          type="text"
+          placeholder="Pesquisar por nome ou CPF..."
+          class="search-input"
+          (keyup.enter)="pesquisar(termoInput.value)"
+        />
+        <button type="button" class="btn btn-azul btn-search" (click)="pesquisar(termoInput.value)">
+          <i class="bi bi-search"></i>
+          <span>Pesquisar</span>
+        </button>
+      </section>
+
+      <article class="table-card">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="col-nome">
+                  Nome Completo
+                  <span class="hint-icon" aria-hidden="true">↑</span>
+                </th>
+                <th class="col-email">E-mail</th>
+                <th class="col-perfil">
+                  Perfil
+                  <i class="bi bi-funnel hint-filter" aria-hidden="true"></i>
+                </th>
+                <th class="col-status">Status</th>
+                <th class="col-acoes text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (usuario of usuarios; track usuario.id ?? usuario.email) {
+                <tr>
+                  <td>{{ usuario.nome }}</td>
+                  <td>{{ usuario.email }}</td>
+                  <td>{{ getTipoDescricao(usuario.tipo) }}</td>
+                  <td>
+                    <span
+                      class="status-badge"
+                      [class.ativo]="usuario.status === 'ATIVO'"
+                      [class.inativo]="usuario.status !== 'ATIVO'">
+                      {{ getStatusDescricao(usuario.status) }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <div class="acoes">
+                      <button
+                        type="button"
+                        class="btn-acao btn-acao-ver"
+                        [routerLink]="['/painel/gestor/usuarios/detalhes', usuario.id]"
+                        [disabled]="!usuario.id"
+                        title="Ver detalhes">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-acao btn-acao-editar"
+                        [routerLink]="['/painel/gestor/usuarios/editar', usuario.id]"
+                        [disabled]="!usuario.id"
+                        title="Editar usuário">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-acao btn-acao-remover"
+                        (click)="removerUsuario(usuario)"
+                        [disabled]="!podeRemover(usuario)"
+                        [attr.title]="podeRemover(usuario) ? 'Remover usuário' : 'Centro não pode ser removido'">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="linha-vazia">Nenhum usuário encontrado.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>

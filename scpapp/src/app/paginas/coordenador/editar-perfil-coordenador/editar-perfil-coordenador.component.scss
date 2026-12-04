@@ -1,0 +1,111 @@
+@use 'mixins' as *;
+@use 'variaveis' as *;
+
+.form-card {
+  background: $cor-branco;
+  border: 1px solid #c8d2ed;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(27, 45, 96, 0.07);
+  padding: 18px;
+  width: min(100%, 1280px);
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.alert-erro {
+  margin: 12px auto 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #f1b2b2;
+  background: #fff2f2;
+  color: #8b1e1e;
+  font-size: 0.9rem;
+  width: min(100%, 1280px);
+  max-width: 1280px;
+}
+
+.topo-cabecalho,
+.linha {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+
+.titulo-secao {
+  margin: 6px 0 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #233455;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.campo label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #394b6d;
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #d0d7ea;
+  background: $cor-branco;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: $cor-azul;
+  box-shadow: 0 0 0 3px rgba(32, 92, 204, 0.18);
+}
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.btn-cancelar {
+  background: #6e6e6e;
+  color: $cor-branco;
+}
+
+.btn-salvar {
+  background: $cor-azul;
+  color: $cor-branco;
+}
+
+@include responder(mobile) {
+  .form-card {
+    padding: 14px;
+  }
+
+  .topo-cabecalho,
+  .linha {
+    width: 100%;
+  }
+
+  .acoes {
+    flex-direction: column-reverse;
+  }
+}
+

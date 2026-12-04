@@ -1,0 +1,29 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+  <div class="main card-container content-area">
+    <h1>Anexar comprovante de aprovação</h1>
+    <p>Projeto: {{ projetoIdValido ? projetoId : "não identificado" }}</p>
+
+    <form class="card text-center" (submit)="salvarAnexo($event)">
+      <h3 >Selecione o arquivo do comprovante</h3>
+      <input type="file" (change)="selecionarArquivo($event)" />
+      <span class="small-text">
+        Anexe arquivos .pdf ou imagens (.jpg, .jpeg, .png). Para múltiplos arquivos, o endpoint ainda não está pronto.
+      </span>
+      <br />
+      <span class="descricao">Descrição (opcional)</span>
+      <input type="text" />
+      <br />
+      <div class="botoes-space-between">
+        <button class="btn btn-cinza no-border color-branco" type="button" (click)="cancelar()">Cancelar</button>
+        <button class="btn btn-azul no-border color-branco" type="submit">Salvar Anexo</button>
+      </div>
+    </form>
+
+    <br />
+  </div>
+</div>

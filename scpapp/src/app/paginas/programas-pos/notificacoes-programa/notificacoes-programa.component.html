@@ -1,0 +1,39 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="topo-cabecalho">
+      <h2>Notificações</h2>
+    </header>
+    <hr class="linha" />
+
+    <section class="lista-notificacoes">
+      @for (notificacao of notificacoes; track notificacao.id) {
+        <article class="card-notificacao">
+          <div class="mensagens">
+            <p class="mensagem">{{ notificacao.titulo }}</p>
+            @if (notificacao.texto) {
+              <p class="mensagem-secundaria">{{ notificacao.texto }}</p>
+            }
+          </div>
+
+          <div class="acoes">
+            <button
+              type="button"
+              class="btn btn-azul btn-detalhes"
+              (click)="verDetalhes(notificacao)"
+              [disabled]="!notificacao.link">
+              Ver detalhes
+            </button>
+          </div>
+        </article>
+      } @empty {
+        <p class="vazio">Nenhuma notificação no momento.</p>
+      }
+    </section>
+  </main>
+</div>

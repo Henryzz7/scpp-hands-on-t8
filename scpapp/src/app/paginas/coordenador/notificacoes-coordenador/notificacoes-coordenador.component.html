@@ -1,0 +1,46 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="topo-cabecalho">
+      <h2>Notificações</h2>
+    </header>
+
+    <hr class="linha" />
+
+    <section class="lista-notificacoes">
+      @for (notificacao of notificacoes; track $index) {
+        <article class="card-notificacao">
+          <div class="cabecalho-notificacao">
+            <h3>{{ notificacao.titulo }}</h3>
+            <button
+              type="button"
+              class="btn-marcar-lida"
+              title="Marcar como lida"
+              aria-label="Marcar notificação como lida"
+              [disabled]="!notificacao.id || notificacao.status === 'READ'"
+              (click)="marcarComoLida(notificacao)"
+            >
+              <span class="material-icons-outlined" aria-hidden="true">done_all</span>
+            </button>
+          </div>
+          <p class="mensagem">{{ notificacao.texto }}</p>
+
+          <!-- @if (notificacao.remetente) {
+            <p class="assinatura">
+              Atenciosamente,<br />
+              {{ notificacao.remetente }}
+            </p>
+          } -->
+        </article>
+      } @empty {
+        <p class="vazio">Nenhuma notificação no momento.</p>
+      }
+    </section>
+  </main>
+</div>
+

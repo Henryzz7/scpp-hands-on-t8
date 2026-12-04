@@ -1,0 +1,128 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Relatórios de Projetos</h2>
+      </div>
+      <h3 class="subtitulo">Consulte todos os relatórios de projetos já submetidos na plataforma.</h3>
+      <hr class="linha" />
+    </header>
+
+    <div class="relatorios-wrapper">
+      <section class="filters-card">
+        <input
+          #termoInput
+          type="text"
+          placeholder="Pesquisar por título..."
+          class="filter-input"
+          (keyup.enter)="filtrar(termoInput.value, statusSelect.value, anoSelect.value, periodoSelect.value)"
+        />
+
+        <select class="filter-select" #statusSelect>
+          <option value="TODOS">Todos os status...</option>
+          <option value="AGUARDANDO_APROVACAO">Aguardando aprovação</option>
+          <option value="APROVADO">Aprovado</option>
+          <option value="REPROVADO">Reprovado</option>
+          <option value="EM_ANDAMENTO">Em andamento</option>
+          <option value="CONCLUIDO">Concluído</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+
+        <select class="filter-select" #anoSelect>
+          <option value="TODOS">Todos os anos...</option>
+          @for (ano of anosDisponiveis; track ano) {
+            <option [value]="ano">{{ ano }}</option>
+          }
+        </select>
+
+        <select class="filter-select" #periodoSelect>
+          @for (periodo of periodosDisponiveis; track periodo.id) {
+            <option [value]="periodo.id">{{ periodo.label }}</option>
+          }
+        </select>
+
+        <button
+          type="button"
+          class="btn btn-azul no-border color-branco btn-filtrar"
+          (click)="filtrar(termoInput.value, statusSelect.value, anoSelect.value, periodoSelect.value)">
+          FILTRAR
+        </button>
+      </section>
+
+      <article class="table-card">
+        @if (erro) {
+          <div class="alert alert-danger mb-0" role="alert">{{ erro }}</div>
+        }
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Projeto</th>
+                <th>Coordenador</th>
+                <th>Tipo de relatório</th>
+                <th>Data de Envio</th>
+                <th>Status do Projeto</th>
+                <th class="text-center">Ações</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @if (carregando) {
+                <tr>
+                  <td colspan="6" class="text-center py-3">Carregando...</td>
+                </tr>
+              } @else {
+                @for (relatorio of relatoriosFiltrados; track relatorio.id) {
+                  <tr>
+                    <td>{{ relatorio.titulo }}</td>
+                    <td>{{ getCoordenadorLabel(relatorio.coordenadorId) }}</td>
+                    <td>{{ relatorio.tipoRelatorio }}</td>
+                    <td>{{ relatorio.dataEnvioLabel }}</td>
+                    <td>
+                      <span class="status-pill" [ngClass]="getStatusProjetoClasse(relatorio.status)">
+                        {{ getStatusProjetoLabel(relatorio.status) }}
+                      </span>
+                    </td>
+                    <td class="text-center">
+                      <div class="acoes">
+                        <button
+                          type="button"
+                          class="btn-acao btn-acao-pdf"
+                          title="Abrir PDF"
+                          (click)="emitirRelatorioPdf(relatorio.id)">
+                          <i class="bi bi-file-earmark-pdf"></i>
+                        </button>
+                        <a
+                          class="btn-acao btn-acao-ver"
+                          [routerLink]="['/painel/gestor/detalhes', relatorio.id]"
+                          title="Ver detalhes">
+                          <i class="bi bi-eye"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6" class="text-center py-3">Nenhum relatório encontrado.</td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tabela-rodape">
+          Exibindo {{ exibicaoInicio }}-{{ exibicaoFim }} de um total de {{ totalResultados }} resultados.
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+

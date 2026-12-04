@@ -1,0 +1,73 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="topo-cabecalho">
+      <h2>Editar Usuário</h2>
+    </header>
+
+    <hr class="linha" />
+
+    @if (erroCarregamento) {
+      <div class="alert-erro" role="alert">
+        {{ erroCarregamento }}
+      </div>
+    }
+
+    <form class="form-card" [formGroup]="usuarioForm" (ngSubmit)="salvar()">
+      <h3 class="titulo-secao">Informações do Usuário</h3>
+
+      <div class="campos">
+        <div class="campo">
+          <label for="primeiroNome">Primeiro nome</label>
+          <input id="primeiroNome" type="text" formControlName="primeiroNome" placeholder="Digite o primeiro nome" />
+        </div>
+
+        <div class="campo">
+          <label for="sobrenome">Último nome</label>
+          <input id="sobrenome" type="text" formControlName="sobrenome" placeholder="Digite o sobrenome" />
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail*</label>
+          <input id="email" type="email" formControlName="email" placeholder="Digite o e-mail" />
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input id="cpf" type="text" formControlName="cpf" placeholder="000.000.000-00" />
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Perfil*</label>
+          <select id="tipo" formControlName="tipo">
+            @for (perfil of perfisDisponiveis; track perfil.value) {
+              <option [value]="perfil.value">{{ perfil.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="status">Status*</label>
+          <select id="status" formControlName="status">
+            @for (st of statusDisponiveis; track st.value) {
+              <option [value]="st.value">{{ st.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button class="btn btn-cancelar" type="button" (click)="cancelar()">Cancelar</button>
+        <button class="btn btn-salvar" type="submit" [disabled]="isSalvando">
+          {{ isSalvando ? 'Salvando...' : 'Salvar Alterações' }}
+        </button>
+      </div>
+    </form>
+  </main>
+</div>
+

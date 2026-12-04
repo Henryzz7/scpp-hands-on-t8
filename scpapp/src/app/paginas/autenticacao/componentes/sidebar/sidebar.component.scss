@@ -1,0 +1,263 @@
+.parent {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  /* reduzir espaçamento vertical da logo */
+  padding: 5px 0;
+  overflow: hidden;
+}
+
+.header {
+  width: 100%;
+}
+
+.logo-btn {
+  width: 100%;
+  border: none;
+  background: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+
+
+.logo img {
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+.linhaS {
+    width: 85%;
+    border: 0;
+    border-top: 1px solid #6f7484;
+    margin: 28px 0 5px 0;
+    align-items: center;
+    padding-bottom: 18px;
+
+}
+
+.alunosicon {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    /* reduzir distância entre logo e ícone do menu */
+    margin-top: 5px;
+    width: 100%;
+}
+
+
+
+.footer {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+.perfil {
+    margin-top: 0;
+}
+
+.alunosicon a,
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.alunosicon a:hover,
+.footer a:hover {
+  background-color: #f5f7ff;
+  border-color: #d0d7ea;
+}
+
+.alunosicon a.ativo,
+.footer a.ativo {
+  background-color: #ecf2ff;
+  border-color: #b7c6ef;
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+
+  padding-top: 20px;
+  width: 120px;         // Largura inicial (fechada)
+  height: 100vh;
+  background-color: #fff; // Ajuste para sua cor de fundo
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  overflow: hidden;
+  white-space: nowrap; // Impede que o texto quebre linha durante a animação
+
+}
+
+:host.aberta {
+  width: 280px;      // Largura expandida
+  align-items: flex-start; // Alinha itens à esquerda quando aberta
+  padding-left: 15px;
+}
+
+:host.aberta .logo-btn {
+  justify-content: flex-start;
+}
+
+.alunosicon button {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 12px;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+:host.aberta .alunosicon button {
+  justify-content: flex-start;
+}
+
+.alunosicon button:hover {
+  background-color: #f5f7ff;
+  border-color: #d0d7ea;
+}
+
+.alunosicon button.ativo {
+  background-color: #ecf2ff;
+  border-color: #b7c6ef;
+}
+
+.alunosicon button p {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.perfilnotconfgs{
+    width: 100%;
+    margin-top: auto;
+    padding-bottom: 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.img-actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 13px;
+}
+
+.setconf img {
+    cursor: pointer;
+}
+
+.config-container {
+  position: relative;
+}
+
+.config-menu {
+  display: flex;
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+
+  min-width: 180px;
+  padding: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  background: #fff;
+  border: 1px solid #d0d7ea;
+  border-radius: 12px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+
+  z-index: 20;
+}
+
+.config-item {
+  width: 100%;
+  padding: 10px 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+  background: none;
+  border-radius: 10px;
+
+  color: #1c1f2a;
+  font-size: 14px;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.config-item:hover {
+  background: #f5f7ff;
+}
+
+.config-item span.material-icons-outlined {
+  font-size: 18px;
+}
+
+.config-divider {
+  border: 0;
+  border-top: 1px solid #e6eaf5;
+  margin: 4px 0;
+}
+
+.setconf{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    /* espaçamento reduzido para aproximar da linha quando expandido */
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.notifications-settings {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+:host.aberta .perfilnotconfgs {
+  /* diminuir distância entre a linha acima e o bloco de perfil */
+  margin-top: 0;
+}

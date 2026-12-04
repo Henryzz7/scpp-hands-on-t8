@@ -1,0 +1,49 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"> </app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>
+          {{ saudacao() }}, <span class="name-user">{{ nomeUsuario() }}</span
+          >!
+        </h2>
+      </div>
+      <h3 class="subtitulo">
+        Bem-vindo(a) ao Sistema de Controle de Projetos da PROPEG!
+      </h3>
+      <hr class="linha" />
+    </header>
+
+    <div class="content-area cards-container">
+      <div class="card">
+        <div class="textocard">
+          <h3 class="titulocard">Seu Perfil</h3>
+          <p>Mantenha seus dados cadastrais sempre atualizados.</p>
+        </div>
+        <button
+          routerLink="/painel/colaborador/perfil"
+          class="btn btn-cinza no-border"
+        >
+          Editar meu Perfil
+        </button>
+      </div>
+      <div class="card">
+        <div class="textocard">
+          <h3 class="titulocard">Sua Participação</h3>
+          <p>Atualmente, você está vinculado a 0 projeto(s).</p>
+        </div>
+        <button
+          routerLink="/painel/colaborador/projetos"
+          class="btn btn-azul no-border"
+        >
+          Ver meus projetos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

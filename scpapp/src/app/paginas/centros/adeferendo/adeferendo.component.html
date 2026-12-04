@@ -1,0 +1,60 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <div class="main content-area">
+    <header>
+      <div class="topo-cabecalho">
+        <h2>Anexar ad referendum</h2>
+      </div>
+      <h3 class="subtitulo">Para o projeto: {{ projetoTitulo() }}</h3>
+      <hr class="linha" />
+    </header>
+
+    <form class="card text-center" (submit)="salvar($event)">
+      <h3>Selecione o arquivo do ad referendum</h3>
+
+      <p class="small-text" style="margin-bottom: 16px;">
+        O ad referendum registra uma aprovação preliminar do diretor, mas o projeto
+        continua na etapa do centro até a deliberação final da assembleia.
+      </p>
+
+      <input
+        type="file"
+        accept=".pdf,image/*"
+        (change)="selecionarArquivo($event)"
+        [disabled]="isSalvando || !!erro"
+      />
+
+      <span class="arquivo-selecionado">
+        {{ nomeArquivoSelecionado || "Nenhum arquivo selecionado." }}
+      </span>
+
+      <span class="small-text">
+        Anexe arquivos .pdf ou imagens (.jpg, .jpeg, .png).
+      </span>
+
+      <br />
+
+      @if (erro) {
+        <span class="erro">{{ erro }}</span>
+      }
+
+      <br />
+
+      <div class="botoes-space-between">
+        <button class="btn btn-cinza no-border color-branco" type="button" (click)="cancelar()">
+          Cancelar
+        </button>
+        <button class="btn btn-azul no-border color-branco" type="submit" [disabled]="isSalvando || !!erro">
+          {{ isSalvando ? "Enviando..." : "Salvar ad referendum" }}
+        </button>
+      </div>
+    </form>
+
+    <br />
+  </div>
+</div>

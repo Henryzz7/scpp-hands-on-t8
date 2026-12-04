@@ -1,0 +1,26 @@
+<section class="toast-container" aria-live="polite" aria-atomic="true">
+  <article
+    class="toast-item"
+    *ngFor="let toast of toasts$ | async; trackBy: trackById"
+    [ngClass]="toast.tipo"
+    [style.--toast-duration]="toast.duracaoMs + 'ms'"
+  >
+    <div class="toast-header">
+      <div class="toast-badge">{{ iconePorTipo(toast.tipo) }}</div>
+      <h3>{{ toast.titulo }}</h3>
+    </div>
+
+    <button
+      type="button"
+      class="close-button"
+      (click)="fechar(toast.id)"
+      aria-label="Fechar notificação"
+      title="Fechar notificação"
+    >
+      &times;
+    </button>
+
+    <p>{{ toast.texto }}</p>
+    <div class="toast-progress"></div>
+  </article>
+</section>

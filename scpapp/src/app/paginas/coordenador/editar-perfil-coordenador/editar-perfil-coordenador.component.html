@@ -1,0 +1,81 @@
+<div class="parent">
+  @if (isMobile()) {
+    <app-menu-mobile></app-menu-mobile>
+  } @else {
+    <app-sidebar class="side"></app-sidebar>
+  }
+
+  <main class="content-area main">
+    <header class="topo-cabecalho">
+      <h2>Editar Perfil</h2>
+    </header>
+
+    <hr class="linha" />
+
+    @if (erroCarregamento) {
+      <div class="alert-erro" role="alert">
+        {{ erroCarregamento }}
+      </div>
+    }
+
+    <form class="form-card" [formGroup]="perfilForm" (ngSubmit)="salvar()">
+      <h3 class="titulo-secao">Informações Pessoais e Institucionais</h3>
+
+      <div class="campos">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" formControlName="nome" placeholder="Digite seu nome" />
+        </div>
+
+        <div class="campo">
+          <label for="sobrenome">Sobrenome</label>
+          <input id="sobrenome" type="text" formControlName="sobrenome" placeholder="Digite seu sobrenome" />
+        </div>
+
+        <div class="campo">
+          <label for="email">Email*</label>
+          <input id="email" type="email" formControlName="email" placeholder="Digite seu email" />
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input id="telefone" type="text" formControlName="telefone" placeholder="Digite seu telefone" />
+        </div>
+
+        <div class="campo">
+          <label for="titulacao">Titulação Máxima</label>
+          <select id="titulacao" formControlName="titulacaoMaxima">
+            <option value="">-- selecione --</option>
+            <option value="GRADUACAO">Graduação</option>
+            <option value="ESPECIALIZACAO">Especialização</option>
+            <option value="MESTRADO">Mestrado</option>
+            <option value="DOUTORADO">Doutorado</option>
+            <option value="POS_DOUTORADO">Pós-doutorado</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="centroLotacao">Centro de Lotação</label>
+          <select id="centroLotacao" formControlName="centroLotacao">
+            <option value="">-- selecione --</option>
+            @for (centro of centros; track centro.id ?? centro.nome) {
+              <option [value]="centro.nome">{{ centro.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="regimeTrabalho">Regime de Trabalho</label>
+          <input id="regimeTrabalho" type="text" formControlName="regimeTrabalho" placeholder="Digite o regime de trabalho" />
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button class="btn btn-cancelar" type="button" (click)="cancelar()">Cancelar</button>
+        <button class="btn btn-salvar" type="submit" [disabled]="isSalvando">
+          {{ isSalvando ? "Salvando..." : "Salvar Alterações" }}
+        </button>
+      </div>
+    </form>
+  </main>
+</div>
